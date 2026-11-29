@@ -8,6 +8,13 @@ Select your robot model to access firmware, ROS 2 packages, URDF/meshes, electri
 | [**Development Source**](https://github.com/LucSys-Robotics/technical-resources/releases/tag/development-source-20261123) | 7 STM32 archives, 1 ROS 2 driver archive, 26 model packages and versioned SHA256 checksums |
 | [**Technical Documentation**](manuals/README.md) | Development manuals, communication protocol, wiring and controller references |
 
+## Additional product and development resources
+
+- [LSR3 Tracked — assembly guides, CAD, electrical drawings and firmware](Products/LSR3-Tracked/)
+- [STM32 Basics — standalone UART, PWM, Encoder and Timer examples](Common-Resources/STM32-Basics/)
+
+STM32 Basics contains training projects, not vehicle firmware. [Third-party notices](THIRD_PARTY_NOTICES.md).
+
 [Development FAQ](FAQ.md) · [Complete model download table](platforms/README.md) · [Product information and ordering](https://shop.lucsysrobotics.com/)
 
 ## Before connecting hardware
