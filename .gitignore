@@ -1,0 +1,14 @@
+OBJ/
+Objects/
+Listings/
+*.o
+*.axf
+*.crf
+*.d
+*.map
+*.hex
+*.uvopt
+*.uvoptx
+*.uvguix.*
+*.bak
+.DS_Store
