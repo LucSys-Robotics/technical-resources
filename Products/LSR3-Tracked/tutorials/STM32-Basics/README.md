@@ -7,6 +7,6 @@ We provide four standalone STM32 training projects: UART, PWM, Encoder, and Time
 - Encoder: timer quadrature counting and periodic sampling.
 - Timer: periodic timer interrupt.
 
-For vehicle-specific resources, see [LSR3 Tracked](../../Products/LSR3-Tracked/README.md). These examples can be reused for other STM32 projects after checking the target hardware. See [third-party notices](../../THIRD_PARTY_NOTICES.md).
+For vehicle-specific resources, see [LSR3 Tracked](../../README.md). These examples can be reused for other STM32 projects after checking the target hardware. See [third-party notices](../../../../THIRD_PARTY_NOTICES.md).
 
 For official STM32 and Keil tools, see [development tool links](Tool_and_Datasheet_Links.md).

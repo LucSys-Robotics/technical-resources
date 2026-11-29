@@ -11,9 +11,8 @@ Select your robot model to access firmware, ROS 2 packages, URDF/meshes, electri
 ## Additional product and development resources
 
 - [LSR3 Tracked — assembly guides, CAD, electrical drawings and firmware](Products/LSR3-Tracked/)
-- [STM32 Basics — standalone UART, PWM, Encoder and Timer examples](Common-Resources/STM32-Basics/)
 
-STM32 Basics contains training projects, not vehicle firmware. [Third-party notices](THIRD_PARTY_NOTICES.md).
+LSR3 Tracked includes STM32 development tutorials: basic peripheral examples, not vehicle firmware. [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 [Development FAQ](FAQ.md) · [Complete model download table](platforms/README.md) · [Product information and ordering](https://shop.lucsysrobotics.com/)
 

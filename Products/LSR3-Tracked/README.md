@@ -1,29 +1,40 @@
-# LSR3 Tracked | Technical resources
+# LSR3 Tracked | Technical Resources
 
-LucSys Robotics maintains this English resource collection for our LSR3 Tracked robot platform. Use it to review mechanical assembly, electrical integration and embedded development before choosing a configuration.
+Documentation maintained by LucSys Robotics.
 
-## Choose your configuration
-| Standard | Premium |
-|---|---|
-| Simpler rigid tracked chassis | Spring-supported suspension links and multiple idlers |
-| [Assembly guide](mechanical/Standard_Assembly_Manual.pdf) | [Assembly guide](mechanical/Premium_Assembly_Manual.pdf) |
-| [STEP CAD model](mechanical/cad-models/LSR3_Tracked_Standard.stp) | [STEP CAD model](mechanical/cad-models/LSR3_Tracked_Premium.stp) |
+## Product Overview
 
-Check the current product page at [LucSys Robotics Online Shop](https://shop.lucsysrobotics.com/) for configuration, availability, included hardware and verified specifications. Not all controller and sensor functions apply to every kit.
+LSR3 Tracked is a tracked robot platform with Standard and Premium mechanical configurations. This collection covers assembly, electrical interfaces, embedded development and basic STM32 learning examples. Check the ordered configuration and controller revision before using a drawing or firmware project; not every controller or sensor function applies to every kit.
 
-## Mechanical CAD models
-- [CAD downloads and integration notes](mechanical/cad-models/README.md)
+## Standard and Premium Configurations
 
-## Get started
-- [Quick start and operating modes](docs/Quick_Start.md) · [PDF user guide](docs/LSR3_Tracked_User_Guide.pdf)
-- [Frequently asked questions](docs/FAQ.md)
-- [Hardware interface guide and schematics](hardware/Hardware_Interface_Guide.md)
-- [Serial command reference](docs/Serial_Protocol.md)
-- [Keil firmware project and programming guide](firmware/README.md)
-- [General STM32 learning resources](../../Common-Resources/STM32-Basics/README.md) (separate from vehicle firmware)
-- [Official development tool and datasheet links](support/Tool_and_Datasheet_Links.md)
+| Configuration | Mechanical arrangement | Assembly Manuals | 3D CAD Models (STEP) |
+| --- | --- | --- | --- |
+| Standard | Rigid tracked chassis | [Standard Assembly Manual](mechanical/Standard_Assembly_Manual.pdf) | [Standard STEP](mechanical/cad-models/LSR3_Tracked_Standard.stp) |
+| Premium | Spring-supported suspension links and multiple idlers | [Premium Assembly Manual](mechanical/Premium_Assembly_Manual.pdf) | [Premium STEP](mechanical/cad-models/LSR3_Tracked_Premium.stp) |
 
-## Development status
-Reference firmware and circuits are supplied for the documented hardware revision. The English package was prepared by static review; no new build, electrical or vehicle tests are claimed. Confirm compatibility and use safe bench-test procedures before operating hardware. See the [third-party notices](../../THIRD_PARTY_NOTICES.md) for independent library terms.
+[CAD model scope and integration notes](mechanical/cad-models/README.md). Confirm dimensions, mounting points and clearances against your configuration before fabrication.
 
-For technical support, contact LucSys Robotics through our online shop. Include your order configuration, controller revision, firmware version and a concise description of the problem.
+## Technical Resource Directory
+
+| Resource | Open or download |
+| --- | --- |
+| User Guide | [LSR3 Tracked User Guide (PDF)](docs/LSR3_Tracked_User_Guide.pdf) |
+| Quick Start Guide | [Setup and operating modes](docs/Quick_Start.md) |
+| Hardware Interface Guide | [Interfaces and integration notes](hardware/Hardware_Interface_Guide.md) |
+| Hardware Schematics | [Chassis mainboard](hardware/Chassis_Mainboard_Schematic.pdf), [STM32 controller](hardware/STM32_Controller_Schematic.pdf), [A4950 motor driver](hardware/A4950_Motor_Driver_Schematic.pdf), [power supply module](hardware/Power_Supply_Module_Schematic.pdf), [battery voltage monitoring](hardware/Battery_Voltage_Monitoring.pdf) |
+| STM32 Firmware Source Code | [Vehicle firmware and Keil programming guide](firmware/README.md) |
+| Serial Communication Protocol | [Command reference](docs/Serial_Protocol.md) |
+| STM32 Development Tutorials | [UART, PWM, Encoder and Timer examples](tutorials/STM32-Basics/) |
+| Frequently Asked Questions | [Technical FAQ](docs/FAQ.md) |
+| Software and Development Tools | [Official tools and datasheets](support/Tool_and_Datasheet_Links.md) |
+
+The STM32 development tutorials are basic peripheral examples, not complete vehicle control firmware. Check their device, clock and GPIO configuration before use; do not flash them to the vehicle without adaptation.
+
+## Development Status and Third-Party Notices
+
+Reference firmware and circuits apply to the documented hardware revision. Static file and project-path checks do not establish a successful Keil build or vehicle validation. Confirm compatibility and use safe bench-test procedures before operating hardware. Independent library terms and copyright notices remain applicable; see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+
+## Product Purchase and Technical Support
+
+Visit the [LucSys Robotics Online Shop](https://shop.lucsysrobotics.com/) for current configurations, availability, included hardware and technical support. Include your order configuration, controller revision, firmware version and a concise problem description when requesting support.
