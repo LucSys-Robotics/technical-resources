@@ -20,3 +20,11 @@ Choose the precise model and drive configuration in the platform index. A family
 ## ROS 2 chassis-driver source
 
 [Humble source and Quick Start](../../ros2/chassis-drivers/humble-20260903/README.md) · [Development FAQ](../../ros2/README.md). This is a serial hardware driver, not only a URDF package. Three packages built in Ubuntu 22.04 / Humble ARM64 and passed a virtual-serial command/feedback test. Select it by the actual protocol and firmware; no all-configuration compatibility or safety guarantee is implied.
+
+## Standard battery specification
+
+Confirmed by the LucSys user on 2026-12-07: **24 V, 6000 mAh (6 Ah), LiFePO4**.
+
+This standard battery specification applies to LSR550 2WD, 4WD, ACM (Ackermann), MEC and OMNI across their chassis and sales configurations. The user separately confirmed the same standard battery for LSR550A on the same date.
+
+Endurance varies depending on chassis configuration, payload, onboard electronics and operating conditions. This battery specification does not establish a verified 24 V auxiliary power output, available current for external devices or AGX Orin compatibility. Other robot series do not inherit these specifications.
