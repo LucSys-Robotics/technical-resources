@@ -1,5 +1,5 @@
-# Distribution maintenance
+# Maintenance and usage
 
-LucSys Robotics is responsible for preparation and maintenance of this distribution.
+Maintained by LucSys Robotics.
 
-This maintenance statement is not an open-source license grant or a claim of original authorship. Third-party copyright and license notices remain applicable and are retained in their respective files.
+See the [Software Usage policy](../../../SOFTWARE_USE_POLICY.md). Existing source-header notices, license identifiers, third-party copyrights and component-specific licenses remain applicable. This maintenance statement does not replace those terms or claim original authorship. Technical changes and validation remain documented in the accompanying README and VALIDATION files.

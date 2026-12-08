@@ -1,0 +1,54 @@
+# Define named map regions for the actual environment; add regions as needed and keep the language-model map mapping consistent.
+#According to the actual scene environment, customize the areas in the map. You can add any number of areas, just make sure they are consistent with the map mapping of the large model
+# Map mapping.
+
+A:
+  name: '原点起点'
+  position:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+
+B:
+  name: '水果店'
+  position:
+    x: 0.75
+    y: 0.05
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+
+C:
+  name: '工具间'
+  position:
+    x: -0.4
+    y: 1.5
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+
+D:
+  name: '便利店'
+  position:
+    x: 0.75
+    y: 1.5
+    z: 0.0
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+
+# Add corresponding occupancy-map coordinates for additional regions using the same format.
+#Here, you can add the raster map coordinate points corresponding to the added area. Please note that the format should be consistent with the above

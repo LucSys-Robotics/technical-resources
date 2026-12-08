@@ -46,3 +46,9 @@ These packages provide robot geometry and display launch files. Install the sepa
 Use drawings for the actual controller and hardware revision. A controller schematic is not a complete as-built robot wiring diagram. Verify directions, encoder feedback and stop behavior during controlled commissioning; software zero velocity is not physical power isolation.
 
 [SHA256 checksums for all source and model ZIPs](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/SHA256SUMS.txt). Public packages are directly downloadable; see the [FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md) for source contents, setup and integration boundaries.
+
+## Shared deployment and development guidance
+
+[Compatibility matrix](../../manuals/Compatibility_Matrix.md) · [Compute deployment](../../manuals/compute/README.md) · [Application availability](../../ros2/applications/README.md) · [Troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Software use policy](../../SOFTWARE_USE_POLICY.md)
+
+These links reuse shared guidance; application compatibility and factory installation remain configuration-specific.

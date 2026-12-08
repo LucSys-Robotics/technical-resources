@@ -47,3 +47,9 @@ Confirmed by the LucSys user on 2026-12-07: **24 V, 6000 mAh (6 Ah), LiFePO4**.
 This standard battery specification applies to LSR550 2WD, 4WD, ACM (Ackermann), MEC and OMNI across their chassis and sales configurations. The user separately confirmed the same standard battery for LSR550A on the same date.
 
 Endurance varies depending on chassis configuration, payload, onboard electronics and operating conditions. This battery specification does not establish a verified 24 V auxiliary power output, available current for external devices or AGX Orin compatibility. Other robot series do not inherit these specifications.
+
+## Shared deployment and development guidance
+
+[Compatibility matrix](../../manuals/Compatibility_Matrix.md) · [Compute deployment](../../manuals/compute/README.md) · [Application availability](../../ros2/applications/README.md) · [Troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Software use policy](../../SOFTWARE_USE_POLICY.md)
+
+These links reuse shared guidance; application compatibility and factory installation remain configuration-specific.

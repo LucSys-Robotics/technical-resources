@@ -12,7 +12,7 @@ The [Humble driver](ros2/chassis-drivers/humble-20260903/README.md) includes the
 
 ## Do I need to request the public packages by email?
 
-No. Download the source, models and published documents directly from the model page. Order-specific software images, custom drawings and services are governed by the selected order. Public source access does not itself grant a new open-source license; retain the terms supplied with each package.
+No. Download the available public source, models and documents directly from the model page. Authorized development-resource access is free of additional software license fees and is not restricted by Basic, Standard, Pro or Ultra hardware packages. Availability of a particular image or drawing, hardware compatibility, preinstallation and custom services are separate matters. Retain each package’s terms; see the [software use policy](SOFTWARE_USE_POLICY.md).
 
 ## How do I build and select the firmware?
 
@@ -33,3 +33,31 @@ The driver exposes odometry, IMU and voltage feedback as described in its [inter
 ## Where can I select and order a robot?
 
 Open [Browse by Robot Model](models/README.md) and use **Product Information & Ordering** for the verified product pages, hardware options and ordering information. Product options do not override the revision limits in a technical drawing or source project.
+
+## Can I modify the software for my own commercial robot?
+
+Yes, for materials LucSys is authorized to license under its [software use policy](SOFTWARE_USE_POLICY.md), including adaptation to your own hardware without an additional LucSys software licensing fee. Third-party terms and separate redistribution requirements remain applicable. Commercial use does not automatically grant public republication or resale rights for every model, SDK or source package.
+
+## Does a higher hardware package unlock more source code?
+
+Authorized development-resource access does not depend on Basic, Standard, Pro or Ultra. Hardware differences can change which applications can run, and source availability does not establish compatibility or factory installation. Use the [matrix](manuals/Compatibility_Matrix.md) and actual delivered configuration.
+
+## Is the complete navigation, following and charging SDK included?
+
+No. The existing public chassis packages provide the base interface. The [application index](ros2/applications/README.md) now links 37 reviewed source packages, including shared bringup, mapping/navigation, following, charging and model integration. Covered application source may be redistributed under the Software Usage policy; independent SDK/weight restrictions and hardware dependencies still apply. This is a selected package collection, not a complete platform SDK.
+
+## Where is the robot system image?
+
+No complete, verifiable image was available in this batch, so no new image download or tested restore claim is offered. Use the [compute guides](manuals/compute/README.md) to identify board, OS, storage and recovery prerequisites. Deployment documentation is not an image or a preinstallation record.
+
+## Does following identify and re-identify a particular person?
+
+The inspected examples include LiDAR, visual, marker, line and radar targets. They do not establish identity-based re-identification after occlusion. See [following mechanisms and limits](ros2/applications/Following.md).
+
+## Does charging source prove automatic charging works on my robot?
+
+No. Navigation to the charger, IR docking, charging IO, battery thresholds and cancellation each require matched hardware/firmware and validation. The supplied defaults are not confirmed for every LSR550 battery configuration. See [charging integration](ros2/applications/Charging.md).
+
+## How do I distinguish documentation from a verified function?
+
+Check separate source, documentation, build, runtime and hardware evidence in the [validation definitions](manuals/Compatibility_Matrix.md#validation-labels). New application guides and static source checks do not establish a successful ROS build, vehicle test or factory installation. Historical tests remain limited to their exact artifact and environment.

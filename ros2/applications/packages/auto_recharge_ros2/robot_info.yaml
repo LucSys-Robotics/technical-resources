@@ -1,0 +1,5 @@
+robot_info:
+  car_mode: mini_mec    # Robot model; keep consistent with robotandlidar.launch.py.
+  BatteryCapacity: 5300 # Robot battery capacity.
+  diff_point: 1.2       # When locating the charger, navigate to a point x meters before its calibrated position.
+  diff_angle: -15       # When locating the charger, offset the robot heading by x degrees from the charger.

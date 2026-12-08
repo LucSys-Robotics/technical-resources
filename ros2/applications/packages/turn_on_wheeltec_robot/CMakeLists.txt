@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.8)
+project(turn_on_wheeltec_robot)
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+rosidl_generate_interfaces(${PROJECT_NAME} "msg/Position.msg")
+ament_export_dependencies(rosidl_default_runtime)
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
+install(FILES NOTICE.md README.md DESTINATION share/${PROJECT_NAME})
+
+ament_package()

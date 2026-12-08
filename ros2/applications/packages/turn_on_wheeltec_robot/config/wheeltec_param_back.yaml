@@ -1,0 +1,50 @@
+# Available robot model identifiers for car_mode.
+  # mini_mec/mini_akm/mini_tank/mini_4wd/mini_diff/mini_omni
+  # V550_4wd/V550_akm/V550_mec
+
+  # senior_akm/top_akm_bs/top_akm_dl
+  # senior_mec_bs/senior_mec_dl/top_mec_bs/top_mec_dl/top_mec_EightDrive/flagship_mec_bs/flagship_mec_dl
+  # senior_omni/top_omni
+  # senior_4wd_bs/senior_4wd_dl/flagship_4wd_bs/flagship_4wd_dl/top_4wd_bs/top_4wd_dl
+  # senior_diff/four_wheel_diff_bs/four_wheel_diff_dl
+  # S100_diff/S200_4wd/V650_diff
+
+  # autoware_senior_akm/autoware_top_akm_single_antenna/autoware_top_akm_dual_antenna/
+
+  # R680A_4wd_arm/R680A_mec_arm
+  # S300_pro/S300_mini/eco65
+
+car_mode:  mini_mec
+
+# NAV2 ultrasonic obstacle-avoidance option: false disables it; true enables it.
+# This option applies only to configurations with ultrasonic hardware.
+ultrasonic_avoid: false
+
+# Available LiDAR identifiers for lidar_type.
+  # ls_M10_uart ls_M10_net ls_M10P_uart ls_M10P_net  ls_M10P_uart_double
+  # ls_N10_uart ls_N10_net ls_N10Plus_uart ls_N10Plus_net
+  # ldstl19p ldstl06nbj ldstl19n rplidar_c1
+  # lscx
+
+lidar_type: ls_N10Plus_uart
+
+# Editable settings for LS M10/LS N10 single-line LiDARs.
+x10:
+  lidar_port: /dev/wheeltec_lidar  # LiDAR serial-port name; use an empty value for the network connection.
+  angle_disable_min: [11000]         # Minimum scan crop angle; integer, e.g. 12000, in 0.01-degree units.
+  angle_disable_max: [25000]        # Maximum scan crop angle; integer, e.g. 24000, in 0.01-degree units.
+
+# Editable settings for lscx multi-line LiDARs.
+lscx:
+  angle_disable_min: [12000]        # Minimum scan crop angle; integer, e.g. 12000, in 0.01-degree units.
+  angle_disable_max: [24000]         # Maximum scan crop angle; integer, e.g. 24000, in 0.01-degree units.
+
+# Available IMU identifiers for imu_mode.
+  # stm32  H30  N300pro
+
+imu_mode: stm32
+
+# Available camera identifiers for camera_mode.
+  # astra  astra_pro   dabai_u3   gemini   usb
+
+camera_mode: astra

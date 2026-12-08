@@ -1,0 +1,23 @@
+# Ollama/OpenAI-compatible interface parameters.
+chat_service:
+  ros__parameters:
+    base_url: "http://localhost:11434/v1"   # Local Ollama.
+    api_key: "ollama"
+    # base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1" — Alibaba Cloud example.
+    #api_key: "ollama"
+    #use_model: "deepseek-r1"
+    use_model: ""                           # Empty selects the first model automatically; alternatively specify a model such as deepseek-r1.
+    stream: false                           # true enables streaming.
+    temperature: 0.5
+    history_length: 10
+
+ollama_topic_server:
+  ros__parameters:
+    base_url: "http://localhost:11434/v1"   # Local Ollama.
+    api_key: "ollama"
+    # base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1" — Alibaba Cloud example.
+    # api_key: "ollama"
+    use_model: ""                           # Empty selects the first model automatically; alternatively specify a model such as llama3.1:8b.
+    stream: false                           # true enables streaming.
+    temperature: 0.5
+    history_length: 10

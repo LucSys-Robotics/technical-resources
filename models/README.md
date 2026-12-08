@@ -20,3 +20,9 @@ Select the controller revision, firmware target and hardware configuration befor
 [ROS 2 library](https://github.com/LucSys-Robotics/technical-resources/blob/main/ros2/README.md) · [STM32 library](https://github.com/LucSys-Robotics/technical-resources/blob/main/firmware/README.md) · [Manuals](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/README.md)
 
 [Complete model download table](https://github.com/LucSys-Robotics/technical-resources/blob/main/platforms/README.md) · [Development FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md)
+
+## Shared technical guidance
+
+[Compatibility and version matrix](../manuals/Compatibility_Matrix.md) · [Deployment](../manuals/compute/README.md) · [Application availability](../ros2/applications/README.md) · [Software access policy](../SOFTWARE_USE_POLICY.md)
+
+Use each model entry for its existing downloads. Shared guidance is not a new compatibility or preinstallation claim.

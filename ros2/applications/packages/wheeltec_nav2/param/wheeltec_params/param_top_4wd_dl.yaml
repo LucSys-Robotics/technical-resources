@@ -1,0 +1,408 @@
+amcl:
+  ros__parameters:
+    use_sim_time: False
+    alpha1: 0.8   # Expected odometry rotational noise caused by rotation.
+    alpha2: 0.4   # Expected odometry rotational noise caused by translation.
+    alpha3: 0.4  # Expected odometry translational noise caused by translation.
+    alpha4: 0.3  # Expected odometry translational noise caused by rotation.
+    alpha5: 0.8  # Additional translation noise for the Omni model only.
+    base_frame_id: "base_footprint" # Robot base frame.
+    introspection_mode: "disabled" # Enable additional diagnostic publication.
+    beam_skip_distance: 0.5         # Ignore likelihood-field beams inconsistent with most particles; maximum beam-skip distance, in meters.
+    beam_skip_error_threshold: 0.9  # Fraction of unmatched beams that forces a full update when convergence is poor.
+    beam_skip_threshold: 0.3        # Fraction of beams required for skipping.
+    do_beamskip: false              # Whether likelihood-field beam skipping is enabled.
+    global_frame_id: "map"          # Frame published by the localization system.
+    lambda_short: 0.1               # Exponential decay parameter for the model's z_short component.
+    laser_likelihood_max_dist: 0.8  # Maximum obstacle distance used by the likelihood-field model.
+    laser_max_range: 100.0          # Maximum considered scan range; -1.0 uses the sensor-reported maximum.
+    laser_min_range: -1.0           # Minimum considered scan range; -1.0 uses the sensor-reported minimum.
+    laser_model_type: "likelihood_field" # Select the sensor model.
+    # Source lists beam, likelihood_field and unlikely_field_prob (source spelling); the probabilistic variant includes beam skipping when enabled. Check actual plugin identifiers.
+    max_beams: 60                   # Number of evenly spaced beams per scan used for a filter update.
+    max_particles: 2000             # Maximum allowed particle count.
+    min_particles: 500              # Minimum allowed particle count.
+    odom_frame_id: "odom_combined"  # Odometry frame.
+    pf_err: 0.05                    # Particle-filter population error.
+    pf_z: 0.99                      # Particle-filter population density.
+    recovery_alpha_fast: 0.0        # Fast average-weight exponential decay for deciding recovery through random poses.
+    recovery_alpha_slow: 0.0        # Slow average-weight exponential decay for deciding recovery through random poses.
+    resample_interval: 1            # Filter updates required before resampling.
+    robot_model_type: "nav2_amcl::DifferentialMotionModel" # Fully qualified plugin class.
+    # Options: nav2_amcl::DifferentialMotionModel or nav2_amcl::OmniMotionModel.
+    save_pose_rate: 0.5             # Maximum rate (Hz) for saving the latest estimated pose and covariance to parameters.
+    sigma_hit: 0.05                 # Gaussian standard deviation for the z_hit model component.
+    tf_broadcast: true              # False prevents AMCL from publishing the global-to-odometry transform.
+    transform_tolerance: 1.0        # Tolerance for the published transform.
+    update_min_a: 0.1             # Rotation required before a filter update.
+    update_min_d: 0.1             # Translation required before a filter update.
+    z_hit: 0.8                      # Mixture weight for z_hit; the used z weights must sum to one.
+    z_max: 0.05                    # Mixture weight for z_max; the used z weights must sum to one.
+    z_rand: 0.2                   # Mixture weight for z_rand; the used z weights must sum to one.
+    z_short: 0.05                   # Mixture weight for z_short; the used z weights must sum to one.
+    scan_topic: scan                # LiDAR topic to subscribe to.
+    map_topic: map
+    first_map_only: False
+    # Initial Pose
+    set_initial_pose: True # AMCL initializes from initial_pose parameters instead of waiting for an initial-pose message.
+    initial_pose.x: 0.0
+    initial_pose.y: 0.0
+    initial_pose.z: 0.0
+    initial_pose.yaw: 0.0
+    # AMCL parameter reference: https://docs.nav2.org/configuration/packages/configuring-amcl.html
+
+amcl_map_client:
+  ros__parameters:
+    use_sim_time: False
+
+amcl_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: False
+    transform_tolerance: 0.1 # Transform tolerance.
+    goal_reached_tol: 0.25 # Tolerance for accepting a pose as the goal, in meters.
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom_combined
+    bt_loop_duration: 50        # Duration of each behavior-tree iteration, in milliseconds.
+    default_server_timeout: 20  # Default timeout for a BT action node to wait for server acknowledgment, in milliseconds.
+    # 'default_nav_through_poses_bt_xml' and 'default_nav_to_pose_bt_xml' are use defaults:
+    # nav2_bt_navigator/navigate_to_pose_w_replanning_and_recovery.xml
+    # nav2_bt_navigator/navigate_through_poses_w_replanning_and_recovery.xml
+    # They can be set here or via a RewrittenYaml remap from a parent launch file to Nav2.
+    # plugin_lib_names: behavior-tree shared libraries. The source notes default Nav2 libraries after Humble; add custom BT libraries here as needed.
+    error_code_names:
+    - compute_path_error_code
+    - follow_path_error_code
+
+# bt_navigator parameter reference: https://docs.nav2.org/configuration/packages/configuring-bt-navigator.html?highlight=bt_navigator
+
+bt_navigator_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+controller_server:
+  ros__parameters:
+    use_sim_time: False
+    controller_frequency: 20.0                      # Controller frequency, Hz.
+    controller_plugins: ["FollowPath"]              # Controller plugin mapping names used to handle requests and parameters.
+    odom_topic: /odom_combined                      # Odometry topic name.
+
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugin: "goal_checker" # "precise_goal_checker"
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.5
+      movement_time_allowance: 10.0
+
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.20
+      yaw_goal_tolerance: 0.25
+      stateful: True
+
+    FollowPath:
+      plugin: "nav2_rotation_shim_controller::RotationShimController" # Rotation controller.
+      primary_controller: "nav2_mppi_controller::MPPIController" # MPPI controller.
+      angular_dist_threshold: 0.785
+      forward_sampling_distance: 0.5
+      rotate_to_heading_angular_vel: 0.5
+      max_angular_accel: 3.2
+      simulate_ahead_time: 1.0
+      rotate_to_goal_heading: True
+
+      time_steps: 56    # Number of time steps in a candidate trajectory.
+      model_dt: 0.05    # Time increment dt per trajectory step, in seconds, defining the prediction horizon with the step count.
+      batch_size: 2000  # Number of candidate trajectories sampled from the current best control sequence per iteration.
+      vx_std: 0.2       # Sampling standard deviation for Vx.
+      vy_std: 0.2       # Sampling standard deviation for Vy.
+      wz_std: 0.2       # Sampling standard deviation for angular velocity Wz.
+      vx_max: 0.5       # Maximum target forward speed, in m/s.
+      vx_min: -0.2      # Maximum target reverse speed, in m/s.
+      vy_max: 0.5       # Maximum target lateral speed for the Omni motion model, in m/s.
+      wz_max: 0.5       # Maximum rotational speed, in rad/s.
+      ax_max: 1.5
+      ax_min: -1.5
+      ay_max: 0.0
+      az_max: 0.5
+      iteration_count: 1 # Iteration count.
+      prune_distance: 1.5 # Distance along the path from the point nearest the robot, in meters.
+      enforce_path_inversion: false
+      transform_tolerance: 0.1 # TF transform tolerance, in seconds.
+      temperature: 0.3 # Trajectory selection temperature: zero selects the lowest-cost control; very large values approach an unweighted average.
+      gamma: 0.015 # Trade-off between smoothness (high) and low energy (low); the source advises retaining the default.
+      motion_model: "DiffDrive" # Trajectory motion model: DiffDrive, Omni or Ackermann.
+      visualize: false # Whether to publish debug trajectories for visualization.
+      TrajectoryVisualizer: # Trajectory visualization.
+        trajectory_step: 5 # Stride between trajectories to downsample the candidate pool for display.
+        time_step: 3 # Stride between points to reduce displayed trajectory density.
+      AckermannConstraints:
+        min_turning_r: 0.0 # Minimum turning radius for the Ackermann model.
+      critics: ["ConstraintCritic", "ObstaclesCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"] # Critic plugins.
+      ConstraintCritic: # Penalize trajectories that exceed configured dynamic or kinematic constraints.
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0  # Weight parameter.
+
+      GoalAngleCritic: # Near the goal, GoalAngleCritic favors the desired goal heading.
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.0 # Weight parameter.
+        threshold_to_consider: 0.5  # Source description of the angle-goal distance threshold; verify its interpretation against the selected plugin version.
+
+      GoalCritic: # Near the goal, GoalCritic favors moving toward its position.
+        enabled: true
+        cost_power: 1
+        cost_weight: 15.0 # Weight parameter.
+        threshold_to_consider: 1.4  # Source description of the goal-distance cost threshold; verify its interpretation against the selected plugin version.
+
+      ObstaclesCritic:
+        enabled: true
+        cost_power: 1
+        repulsion_weight: 3.0 # 1.5: weight favoring lower-cost space (source tuning note).
+        critical_weight:  30.0 # 30.0: critical-collision weight used with collision_margin_distance (source tuning note).
+        consider_footprint: true # Use point costs for circular/low-compute robots, or evaluate the SE2 footprint.
+        collision_cost: 10000.0 # Cost for an actual collision along a trajectory.
+        collision_margin_distance: 0.2 # 0.1: collision margin; source suggests 0.05–0.2 and matching the narrowest intended passage.
+        near_goal_distance:  0.2 # 0.4: goal distance at which obstacle preference relaxes; source tuning history 0.5 -> 0.6 -> 0.3 (Tues).
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.35  # Inflation radius; source notes Humble only.
+
+      PreferForwardCritic: # Favor forward motion over reverse motion.
+        enabled: true
+        cost_power: 1
+        cost_weight: 12.0  # 8.0: weight parameter (source tuning note).
+        threshold_to_consider: 0.5 # Goal distance at which forward preference yields to the goal critics.
+      # Option to replace Cost and use Obstacles instead
+
+      PathAlignCritic:  # PathAlignCritic favors alignment with the global path; it does not itself implement path following.
+        enabled: true
+        cost_power: 1
+        cost_weight: 12.0 # Weight parameter.
+        max_path_occupancy_ratio: 0.07 # Maximum occupied-path ratio.
+        trajectory_point_step: 4
+        threshold_to_consider: 0.5 # Goal-distance threshold at which path alignment yields to goal critics.
+        offset_from_furthest: 20 # Offset beyond the furthest point.
+        use_path_orientations: false # Whether to consider path orientation when aligning.
+
+      PathAngleCritic: # Path-angle critic: encourages sharper turns when accumulated angular error requires them.
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0 # Weight parameter.
+        offset_from_furthest: 4 # Number of path points beyond the furthest point reached by a trajectory, used for path-angle evaluation.
+        threshold_to_consider: 0.5 # Goal-distance threshold at which goal critics take over.
+        max_angle_to_furthest: 1.0 # Angular separation between the robot and goal.
+        mode: 0
+
+      PathFollowCritic: # Path-follow critic favors progress along the path.
+        enabled: true
+        cost_power: 1
+        cost_weight: 12.0 # Weight parameter.
+        offset_from_furthest: 5
+        threshold_to_consider: 1.4 # Goal-distance threshold at which path-following cost yields to goal critics.
+# Parameter reference: https://docs.nav2.org/configuration/packages/configuring-mppic.html
+
+
+controller_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0  # Costmap update frequency.
+      publish_frequency: 2.0 # Costmap publication frequency.
+      global_frame: map      # Global frame.
+      robot_base_frame: base_footprint # Robot base frame.
+      use_sim_time: False  # Simulation time.
+      rolling_window: true # Whether the costmap rolls with the robot base frame.
+      width: 3             # Costmap width, in meters.
+      height: 3            # Costmap height, in meters.
+      resolution: 0.05     # Costmap pixel resolution, in meters.
+      # robot_radius: 0.20 — use the radius when no footprint coordinates are provided (inactive example).
+      footprint: "[ [-0.337, -0.27], [-0.337, 0.27],[0.337,0.27],[0.337, -0.27] ]"
+      plugins: ["voxel_layer","inflation_layer"] # Plugins include voxel and inflation layers.
+      inflation_layer:                             # Inflation-layer parameters.
+        plugin: "nav2_costmap_2d::InflationLayer"  # Inflation-layer plugin.
+        cost_scaling_factor: 3.0                   # Cost scaling factor controlling obstacle-cost decay with distance.
+        inflation_radius: 0.35                    # Inflation radius.
+      voxel_layer:
+        plugin: "nav2_costmap_2d::VoxelLayer"      # Voxel-layer plugin.
+        enabled: True
+        publish_voxel_map: True
+        origin_z: 0.0                              # Voxel map starting Z coordinate.
+        z_resolution: 0.05                         # Voxel map Z resolution.
+        z_voxels: 16                               # Number of voxels along Z.
+        max_obstacle_height: 2.0                   # Maximum detected obstacle height, in meters.
+        mark_threshold: 0                          # Voxel marking threshold.
+        observation_sources: scan scan2                 # Observation sources.
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0                  # Maximum detected obstacle height, in meters.
+          clearing: True                            # Whether obstacle clearing is enabled.
+          marking: True                             # Whether obstacle marking is enabled.
+          data_type: "LaserScan"                    # Data type.
+          raytrace_max_range: 10.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          raytrace_min_range: 0.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          obstacle_max_range: 2.5                   # Maximum range for marking costmap obstacles.
+          obstacle_min_range: 0.0                   # Minimum range for marking costmap obstacles.
+        scan2:
+          topic: /scan2
+          max_obstacle_height: 2.0                  # Maximum detected obstacle height, in meters.
+          clearing: True                            # Whether obstacle clearing is enabled.
+          marking: True                             # Whether obstacle marking is enabled.
+          data_type: "LaserScan"                    # Data type.
+          raytrace_max_range: 10.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          raytrace_min_range: 0.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          obstacle_max_range: 2.5                   # Maximum range for marking costmap obstacles.
+          obstacle_min_range: 0.0                   # Minimum range for marking costmap obstacles.
+
+      always_send_full_costmap: True                 # Whether to publish the full costmap on each update instead of incremental updates.
+  local_costmap_client:
+    ros__parameters:
+      use_sim_time: False
+  local_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: False
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0             # Costmap update frequency.
+      publish_frequency: 1.0            # Costmap publication frequency.
+      global_frame: map                 # Global frame.
+      robot_base_frame: base_footprint  # Robot base frame.
+      use_sim_time: False               # Simulation time.
+      # robot_radius: 0.20 — robot radius (inactive example).
+      footprint: "[ [-0.337, -0.27], [-0.337, 0.27],[0.337,0.27],[0.337, -0.27] ]"
+      resolution: 0.05                  # Global-map pixel resolution, in meters.
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"] # Plugins include static, obstacle and inflation layers.
+      obstacle_layer:  # Obstacle-layer parameters.
+        plugin: "nav2_costmap_2d::ObstacleLayer" # Obstacle-layer plugin.
+        enabled: True
+        observation_sources: scan scan2                 # Observation sources.
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0                  # Maximum detected obstacle height, in meters.
+          clearing: True                            # Whether obstacle clearing is enabled.
+          marking: True                             # Whether obstacle marking is enabled.
+          data_type: "LaserScan"                    # Data type.
+          raytrace_max_range: 10.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          raytrace_min_range: 0.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          obstacle_max_range: 2.5                   # Maximum range for marking costmap obstacles.
+          obstacle_min_range: 0.0                   # Minimum range for marking costmap obstacles.
+        scan2:
+          topic: /scan2
+          max_obstacle_height: 2.0                  # Maximum detected obstacle height, in meters.
+          clearing: True                            # Whether obstacle clearing is enabled.
+          marking: True                             # Whether obstacle marking is enabled.
+          data_type: "LaserScan"                    # Data type.
+          raytrace_max_range: 10.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          raytrace_min_range: 0.0                  # Maximum ray-tracing range for clearing costmap obstacles.
+          obstacle_max_range: 2.5                   # Maximum range for marking costmap obstacles.
+          obstacle_min_range: 0.0                   # Minimum range for marking costmap obstacles.
+
+      static_layer: # Static-layer parameters.
+        plugin: "nav2_costmap_2d::StaticLayer"     # Static-layer plugin.
+        map_subscribe_transient_local: True
+      inflation_layer: # Inflation-layer parameters.
+        plugin: "nav2_costmap_2d::InflationLayer"  # Inflation-layer plugin.
+        cost_scaling_factor: 5.0                   # Cost scaling factor controlling obstacle-cost decay with distance.
+        inflation_radius: 0.45                    # Inflation radius.
+      always_send_full_costmap: True               # Whether to publish the full costmap on each update instead of incremental updates.
+  global_costmap_client:
+    ros__parameters:
+      use_sim_time: False
+  global_costmap_rclcpp_node:
+    ros__parameters:
+      use_sim_time: False
+
+map_server:
+  ros__parameters:
+    use_sim_time: False
+    yaml_filename: "WHEELTEC.yaml"
+
+map_saver:
+  ros__parameters:
+    use_sim_time: False
+    save_map_timeout: 5.0                # Map-saving timeout, in seconds.
+    free_thresh_default: 0.25            # Maximum free-space probability threshold for the occupancy grid.
+    occupied_thresh_default: 0.65        # Minimum occupied-space probability threshold for the occupancy grid.
+    map_subscribe_transient_local: True  # Map-topic QoS settings.
+
+planner_server: # Planner-server parameters.
+  ros__parameters:
+    expected_planner_frequency: 1.0     # Expected planner frequency; warn if the actual frequency is lower.
+    use_sim_time: False
+    planner_plugins: ["GridBased"] # Planner plugin type; match the behavior tree.
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: true
+      allow_unknown: true
+      use_final_approach_orientation: False
+
+planner_server_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+smoother_server:
+  ros__parameters:
+    use_sim_time: False
+    smoother_plugins: ["simple_smoother"]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 0.1  #TF transform tolerance.
+      max_its: 1000
+      do_refinement: True
+
+# behavior_server:
+#   ros__parameters:
+#     local_costmap_topic: local_costmap/costmap_raw
+#     local_footprint_topic: local_costmap/published_footprint
+#     global_costmap_topic: global_costmap/costmap_raw
+#     global_footprint_topic: global_costmap/published_footprint
+# cycle_frequency: 10.0 — behavior-plugin execution frequency (inactive example).
+# behavior_plugins: ["backup", "wait"] — inactive example; source describes rotation/reverse/forward/wait behavior families.
+#     backup:
+#        plugin: "nav2_custom_behaviors::BackUpSafe"
+#        max_cost_threshold: 200.0
+#        search_angle: 0.26
+#        search_steps: 3
+#        linear_acc_lim: 0.3
+#        linear_decel_lim: -0.5
+#        min_linear_vel: 0.05
+#        max_linear_vel: 0.3
+#        simulate_ahead_time: 2.0
+
+#     wait:
+#       plugin: "nav2_behaviors/Wait"
+#     global_frame: map
+#     robot_base_frame: base_footprint
+# transform_tolerance: 0.1 — TF tolerance (inactive example).
+#     use_sim_time: False
+# simulate_ahead_time: 2.0 — forward simulation horizon (inactive example).
+# max_rotational_vel: 0.3 — maximum rotational speed, rad/s (inactive example).
+# min_rotational_vel: 0.05 — minimum rotational speed, rad/s (inactive example).
+# rotational_acc_lim: 0.3 — maximum angular acceleration, rad/s^2 (inactive example).
+
+robot_state_publisher:
+  ros__parameters:
+    use_sim_time: False
+
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 20 # Loop rate.
+    stop_on_failure: false # Whether one failed waypoint fails the task; false continues to the next waypoint.
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200 # Wait duration after reaching each waypoint, in milliseconds.
+# waypoint_follower parameter reference.
+#https://docs.nav2.org/configuration/packages/configuring-waypoint-follower.html?highlight=stop_on_failure

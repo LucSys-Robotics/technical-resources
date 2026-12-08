@@ -1,0 +1,233 @@
+#!/usr/bin/env python
+# coding=utf-8
+
+
+import os
+import select
+import sys
+import rclpy
+
+from geometry_msgs.msg import Twist
+from rclpy.qos import QoSProfile
+from rclpy.qos import QoSProfile,QoSPresetProfiles
+from rclpy.qos import qos_profile_sensor_data
+from turn_on_wheeltec_robot.msg import Position as PositionMsg
+
+if os.name == 'nt':
+    import msvcrt
+else:
+    import termios
+    import tty
+
+# Emergency stopping distance in meters, as configured in the reference implementation; not a certified safety specification.
+stop_distance = 1.5
+
+minobject = 100.0
+
+msg = """
+Control Your carrrrrrrrrr!
+---------------------------
+Moving around:
+   u    i    o
+   j    k    l
+   m    ,    .
+
+q/z : increase/decrease max speeds by 10%
+w/x : increase/decrease only linear speed by 10%
+e/c : increase/decrease only angular speed by 10%
+space key, k : force stop
+anything else : stop smoothly
+b : switch to OmniMode/CommonMode
+CTRL-C to quit
+"""
+e = """
+Communications Failed
+"""
+# Map keys to movement/turn directions.
+moveBindings = {
+        'i':( 1, 0),
+        'o':( 1,-1),
+        'j':( 0, 1),
+        'l':( 0,-1),
+        'u':( 1, 1),
+        ',':(-1, 0),
+        '.':(-1,1),
+        'm':(-1,-1),
+           }
+
+# Map keys to speed increments.
+speedBindings={
+        'q':(1.1,1.1),
+        'z':(0.9,0.9),
+        'w':(1.1,1),
+        'x':(0.9,1),
+        'e':(1,  1.1),
+        'c':(1,  0.9),
+          }
+# Key-reading function.
+speed = 0.2 # Default movement speed, m/s.
+turn  = 1   # Default turning speed, rad/s.
+
+def get_key(settings):
+    if os.name == 'nt':
+        return msvcrt.getch().decode('utf-8')
+    tty.setraw(sys.stdin.fileno())
+    rlist, _, _ = select.select([sys.stdin], [], [], 0.1)
+    if rlist:
+        key = sys.stdin.read(1)
+    else:
+        key = ''
+
+    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, settings)
+    return key
+
+# Return the current speed as text.
+def print_vels(speed, turn):
+    print('currently:\tspeed {0}\t turn {1} '.format(
+        speed,
+        turn))
+def registerScan(objects):
+    global minobject
+    if objects:
+        minobject = objects.distance
+    else:
+        minobject = 100
+
+
+def main():
+    global minobject
+    global stop_distance
+    settings = None
+    if os.name != 'nt':
+        settings = termios.tcgetattr(sys.stdin)
+    rclpy.init()
+
+    qos = QoSProfile(depth=10)
+    node = rclpy.create_node('radarkeyboard')
+    pub = node.create_publisher(Twist, 'cmd_vel', qos)
+    scanSubscriber = node.create_subscription(
+                    PositionMsg,
+                    'object_tracker/current_position',
+                    registerScan,
+                        qos_profile=qos_profile_sensor_data)
+    speed = 0.2 # Default movement speed, m/s.
+    turn  = 1.0   # Default turning speed, rad/s.
+    x      = 0.0   # Forward/reverse direction.
+    th     = 0.0   # Turning/lateral direction.
+    count  = 0.0   # Count keys outside the recognized range.
+    target_speed = 0.0 # Target forward/reverse speed.
+    target_turn  = 0.0 # Target turning speed.
+    target_HorizonMove = 0.0 # Target lateral speed.
+    control_speed = 0.0 # Actual forward/reverse control speed.
+    control_turn  = 0.0 # Actual turning control speed.
+    control_HorizonMove = 0.0 # Actual lateral control speed.
+    Omni = 0
+    try:
+        print(msg)
+        print(print_vels(speed, turn))
+        while(1):
+            key = get_key(settings)
+            # Toggle omnidirectional mode for an omni-wheel or Mecanum robot.
+            if key=='b':
+                Omni=~Omni
+                if Omni:
+                    print("Switch to OmniMode")
+                    moveBindings['.']=[-1,-1]
+                    moveBindings['m']=[-1, 1]
+                else:
+                    print("Switch to CommonMode")
+                    moveBindings['.']=[-1, 1]
+                    moveBindings['m']=[-1,-1]
+
+            # Check whether the key selects a movement/turn direction.
+            if key in moveBindings.keys():
+                x  = moveBindings[key][0]
+                th = moveBindings[key][1]
+                count = 0
+
+            # Check whether the key changes speed.
+            elif key in speedBindings.keys():
+                speed = speed * speedBindings[key][0]
+                turn  = turn  * speedBindings[key][1]
+                count = 0
+                print(print_vels(speed,turn)) # Print the speed when it changes.
+
+            # Empty key or 'k': zero the relevant variables.
+            elif key == ' ' or key == 'k' :
+                x  = 0
+                th = 0.0
+                control_speed = 0.0
+                control_turn  = 0.0
+                HorizonMove   = 0.0
+
+            # Zero the relevant variables after repeated unrecognized keys.
+            else:
+                count = count + 1
+                if count > 4:
+                    x  = 0
+                    th = 0.0
+                if (key == '\x03'):
+                    break
+
+           # Calculate target velocity from speed and direction.
+            target_speed = speed * x
+            target_turn  = turn * th
+            target_HorizonMove = speed*th
+
+            # Smoothly update forward/reverse control speed.
+            if target_speed > control_speed:
+                control_speed = min( target_speed, control_speed + 0.1 )
+            elif target_speed < control_speed:
+                control_speed = max( target_speed, control_speed - 0.1 )
+            else:
+                control_speed = target_speed
+
+            # Smoothly update turning control speed.
+            if target_turn > control_turn:
+                control_turn = min( target_turn, control_turn + 0.5 )
+            elif target_turn < control_turn:
+                control_turn = max( target_turn, control_turn - 0.5 )
+            else:
+                control_turn = target_turn
+
+            # Smoothly update lateral control speed.
+            if target_HorizonMove > control_HorizonMove:
+                control_HorizonMove = min( target_HorizonMove, control_HorizonMove + 0.1 )
+            elif target_HorizonMove < control_HorizonMove:
+                control_HorizonMove = max( target_HorizonMove, control_HorizonMove - 0.1 )
+            else:
+                control_HorizonMove = target_HorizonMove
+
+            twist = Twist() # Create the ROS velocity message.
+            twist.linear.x  = control_speed; twist.linear.y = 0.0;  twist.linear.z = 0.0
+            twist.angular.x = 0.0;             twist.angular.y = 0.0; twist.angular.z = control_turn
+
+            # Create the outgoing velocity message with zero linear/angular velocity (stopped).
+            twist_pub = Twist()
+            # If the nearest obstacle is beyond the stopping distance, or the robot is reversing, publish the commanded velocity; otherwise publish zero velocity.
+            if minobject < stop_distance and twist.linear.x > 0.0:
+                twist.linear.x = 0.0
+            pub.publish(twist)
+            rclpy.spin_once(node,timeout_sec=0.02)
+
+    except Exception as e:
+        print(e)
+
+    finally:
+        twist = Twist()
+        twist.linear.x = 0.0
+        twist.linear.y = 0.0
+        twist.linear.z = 0.0
+
+        twist.angular.x = 0.0
+        twist.angular.y = 0.0
+        twist.angular.z = 0.0
+
+        pub.publish(twist)
+
+        if os.name != 'nt':
+            termios.tcsetattr(sys.stdin, termios.TCSADRAIN, settings)
+
+
+if __name__ == '__main__':
+    main()
