@@ -1,0 +1,10 @@
+action_service:                         # Action-server node parameters.
+  ros__parameters:
+    Speed_topic: "/cmd_vel"             # Velocity topic.
+    text_chat_mode: False               # Text-interaction mode.
+    image_topic: "/camera/color/image_raw" # Camera image topic.
+
+model_service:                          # Model-server node parameters.
+  ros__parameters:
+    text_chat_mode: True               # Text-interaction mode.
+    is_dual_model: False                # Whether to use two models.

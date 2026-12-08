@@ -6,7 +6,7 @@
 
 English technical references for customers developing and integrating LucSys mobile robot platforms.
 
-[Back to technical resources](../README.md) · [ROS 2 model downloads](../README.md#ros-2-humble-platform-downloads)
+[Back to technical resources](../README.md) · [ROS 2 model downloads](../platforms/README.md)
 
 ## Choose a manual
 
@@ -34,3 +34,15 @@ Select a manual title to open the GitHub PDF preview, or select **PDF** to open 
 Document dates above are the revision dates printed inside the PDFs. Match the controller revision, firmware, wiring and ordered configuration to your delivered robot before using model-specific instructions. Manuals describe development interfaces; the downloadable URDF packages are visualization models and do not include hardware drivers or STM32 firmware.
 
 For configuration-specific support, contact [info@lucsysrobotics.com](mailto:info@lucsysrobotics.com).
+
+## Shared configuration and integration guides
+
+- [Hardware/software compatibility matrix](Compatibility_Matrix.md)
+- [Compute deployment and recovery](compute/README.md)
+- [Sensor and driver selection](sensors/README.md)
+- [Firmware selection and calibration boundaries](Firmware_Selection.md)
+- [Hardware troubleshooting](Hardware_Troubleshooting.md)
+- [ROS 2 application guides](../ros2/applications/README.md)
+- [Software access and commercial use](../SOFTWARE_USE_POLICY.md)
+
+Shared guides do not establish compatibility for every linked model.

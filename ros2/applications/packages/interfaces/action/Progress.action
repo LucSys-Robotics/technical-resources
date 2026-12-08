@@ -1,0 +1,9 @@
+# Request definition.
+string[] actions
+string llm_response
+---
+# Result definition.
+bool success
+---
+# Feedback definition.
+string status
