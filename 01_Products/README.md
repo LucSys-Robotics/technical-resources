@@ -11,7 +11,7 @@ Select the controller revision, firmware target and hardware configuration befor
 | [LSR100](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR100/README.md) | 1 | C63A / 2026-01-27 |
 | [LSR180](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR180/README.md) | 1 | C63A / 2026-01-27 |
 | [LSR200](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR200/README.md) | 1 | C63A / 2026-01-27 |
-| [LSR200Auto](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR200Auto/README.md) | 4 | Shared LSR200 reference confirmed |
+| [LSR200Auto](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR200Auto/README.md) | 4 | Shared LSR200 development reference |
 | [LSR280](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR280/README.md) | 1 | C63A / 2026-10-13 |
 | [LSR300](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR300/README.md) | 2 | C63A / 2026-01-27 |
 | [LSR550](https://github.com/LucSys-Robotics/technical-resources/blob/main/01_Products/LSR550/README.md) | 12 | C50C / 2026-11-04 |

@@ -12,7 +12,7 @@
 
 - [LSR200Auto ROS 2 Autoware Autonomous Driving Platform](https://shop.lucsysrobotics.com/products/lsr200auto-autonomous-driving-platform)
 
-Use the product page to choose the hardware package and ordering options. Match the source target and electrical revision to that configuration before building or connecting hardware.
+See the product page for specifications, package contents and ordering. Match the source target and electrical revision to that configuration before building or connecting hardware.
 
 ## 01. Getting Started
 
@@ -25,7 +25,7 @@ Use the product page to choose the hardware package and ordering options. Match 
 
 ## 02. STM32 Firmware
 
-LSR200Auto uses the confirmed shared LSR200 source reference.
+LSR200Auto uses the shared LSR200 source reference.
 
 - [Shared STM32 source](https://github.com/LucSys-Robotics/technical-resources/tree/main/03_Shared_Resources/STM32_Firmware/controllers/C63A/lsr100-lsr180-lsr200-lsr300-20260127)
 - [Keil compiler, target selection and build instructions](https://github.com/LucSys-Robotics/technical-resources/blob/main/03_Shared_Resources/STM32_Firmware/controllers/C63A/lsr100-lsr180-lsr200-lsr300-20260127/README.md#build-and-flash)

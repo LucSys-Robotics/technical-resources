@@ -1,6 +1,6 @@
 # Hardware and chassis troubleshooting
 
-This guide condenses supplier chassis troubleshooting V1.0 dated 2026-07-01, hardware wiring notes and calibration guidance. Those sources cover several supplier families; use them only after matching the controller, motor/encoder, TYPE and chassis. They do not establish new LucSys model specifications.
+Use this guide after matching the controller, motor/encoder, firmware TYPE and chassis to the relevant wiring and calibration documentation. Instructions for one hardware configuration do not establish compatibility with another.
 
 Start from the exact [model page](../../01_Products/README.md), [electrical references](../Electrical/controllers/README.md), [hardware overview](Hardware_and_System_Overview.md) and [firmware selection](Firmware_Selection.md). Preserve connector pin numbers and the drawing's revision. A controller drawing is not a complete accessory power or arm wiring specification.
 
@@ -18,7 +18,7 @@ Start from the exact [model page](../../01_Products/README.md), [electrical refe
 
 Remove the robot from normal operation before inspecting wiring; isolate power according to the delivered instructions. For powered commissioning use an appropriate restrained test arrangement and accessible physical stop. Do not unplug/reassign motor or encoder wiring under power.
 
-Some supplier diagnostic firmware removes self-checks and continuously drives motors at differing PWM. It is **not** a customer default troubleshooting step. Likewise, bypassing self-checks in self-build examples does not establish safe operation. Escalate such tests to a configuration-matched service bench rather than flashing a generic test image.
+Some diagnostic firmware removes self-checks and continuously drives motors at differing PWM. It is **not** a customer default troubleshooting step. Likewise, bypassing self-checks in self-build examples does not establish safe operation. Escalate such tests to a configuration-matched service bench rather than flashing a generic test image.
 
 The drift note's adjustment scheme is version-specific. It does not justify changing PID, encoder scaling or steering values across models. Record the actual calibration before any authorized firmware update; retain all safety logic and thresholds.
 

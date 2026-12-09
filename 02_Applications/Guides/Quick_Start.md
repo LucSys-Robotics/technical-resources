@@ -36,7 +36,7 @@ The [included relocalization package](../Packages/auto_relocalization/README.md)
 | Localization offset | Frame conventions, map origin, measured extrinsics and odometry consistency |
 | Unexpected movement | Stop through the physical safety mechanism, then inspect command ownership and configuration |
 
-Record exact package versions, environment and the test performed. Static syntax success is not `BUILD_VERIFIED`; a successful build is not `RUNTIME_VERIFIED` or `HARDWARE_VERIFIED`. No new application has factory-preinstallation evidence in this batch.
+Record exact package versions, environment and the test performed. Static syntax success is not `BUILD_VERIFIED`; a successful build is not `RUNTIME_VERIFIED` or `HARDWARE_VERIFIED`. Reference application availability does not establish factory preinstallation.
 
 ## Build a selected application from this repository
 
