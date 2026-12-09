@@ -30,3 +30,7 @@ Select the controller revision, firmware target and hardware configuration befor
 [Compatibility and version matrix](../03_Shared_Resources/Compatibility_and_Support/Compatibility_Matrix.md) · [Deployment](../03_Shared_Resources/Manuals/compute/README.md) · [Application availability](../02_Applications/README.md) · [Software access policy](../SOFTWARE_USE_POLICY.md)
 
 Use each model entry for its existing downloads. Shared guidance is not a new compatibility or preinstallation claim.
+
+## Component CAD
+
+[LSR550 shock absorber reference STEP and fitment limitations](LSR550/CAD/Mechanical_Components/README.md).

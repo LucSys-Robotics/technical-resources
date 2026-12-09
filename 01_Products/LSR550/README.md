@@ -94,6 +94,10 @@ Use drawings for the actual controller and hardware revision. A controller schem
 
 [SHA256 checksums for all source and model ZIPs](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/SHA256SUMS.txt). Public packages are directly downloadable; see the [FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/03_Shared_Resources/Compatibility_and_Support/FAQ.md) for source contents, setup and integration boundaries.
 
+## 07. CAD & Mechanical
+
+[Shock absorber STEP download](https://github.com/LucSys-Robotics/technical-resources/raw/refs/heads/main/01_Products/LSR550/CAD/Mechanical_Components/Shock_Absorber_Reference.step) · [Model scope and integration notes](CAD/Mechanical_Components/README.md). Reference geometry for mounting assessment; exact fitment to the 4WD Premium Independent Suspension configuration is unverified. No spring-grade or other-configuration compatibility is implied.
+
 <a id="shared-deployment-and-development-guidance"></a>
 
 ## 08. FAQ & Troubleshooting
