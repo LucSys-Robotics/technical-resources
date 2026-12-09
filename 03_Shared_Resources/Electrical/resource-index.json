@@ -1,0 +1,76 @@
+{
+  "publication_date": "2026-11-23",
+  "resources": [
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C30D_V2_2_Schematic_Reference.pdf",
+      "sha256": "e201ed44cc7d9fbe3ed0ca46e5ee29f911f78d3b32e0fff5dac204994c2b5dbd",
+      "name": "C30D_V2_2",
+      "original_path": "electrical/controllers/C30D_V2_2_Schematic_Reference.pdf",
+      "original_sha256": "e201ed44cc7d9fbe3ed0ca46e5ee29f911f78d3b32e0fff5dac204994c2b5dbd"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C30D_V2_3_Schematic_Reference.pdf",
+      "sha256": "03191e1589ba800b12777c5f6ac245bc9e4bc9dbd0887f1b7309664bf648bee6",
+      "name": "C30D_V2_3",
+      "original_path": "electrical/controllers/C30D_V2_3_Schematic_Reference.pdf",
+      "original_sha256": "03191e1589ba800b12777c5f6ac245bc9e4bc9dbd0887f1b7309664bf648bee6"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C63A_V2_1_Schematic_Reference.pdf",
+      "sha256": "4bd1e664be1fa45351077746cc9ee3f9563be6c75b11a206149e09a84582faa5",
+      "name": "C63A_V2_1",
+      "original_path": "electrical/controllers/C63A_V2_1_Schematic_Reference.pdf",
+      "original_sha256": "4bd1e664be1fa45351077746cc9ee3f9563be6c75b11a206149e09a84582faa5"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C63A_V2_2_Schematic_Reference.pdf",
+      "sha256": "16040c83105155792b146f4ea2df9c7dfba4752dd3172b1ba97f0e5453d6f3b3",
+      "name": "C63A_V2_2",
+      "original_path": "electrical/controllers/C63A_V2_2_Schematic_Reference.pdf",
+      "original_sha256": "16040c83105155792b146f4ea2df9c7dfba4752dd3172b1ba97f0e5453d6f3b3"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C50C_V4_0_Schematic_Reference.pdf",
+      "sha256": "48be8035f3d746dad5586376fb6709beb3578714c8878de3ac7cdd60a5e7d078",
+      "name": "C50C_V4_0",
+      "original_path": "electrical/controllers/C50C_V4_0_Schematic_Reference.pdf",
+      "original_sha256": "48be8035f3d746dad5586376fb6709beb3578714c8878de3ac7cdd60a5e7d078"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C50C_V4_1_V4_2_Schematic_Reference.pdf",
+      "sha256": "7beb9e3a0aed06ff7f0d3dafeeee04264957e863e231423b8bab484d936bb5bf",
+      "name": "C50C_V4_1_V4_2",
+      "original_path": "electrical/controllers/C50C_V4_1_V4_2_Schematic_Reference.pdf",
+      "original_sha256": "7beb9e3a0aed06ff7f0d3dafeeee04264957e863e231423b8bab484d936bb5bf"
+    },
+    {
+      "public_path": "03_Shared_Resources/Electrical/controllers/C50C_V4_3_Schematic_Reference.pdf",
+      "sha256": "53ffc6a1f396084ffda11ee8f209c2592b06c0fb720ad0356bb672aedd2aa681",
+      "name": "C50C_V4_3",
+      "original_path": "electrical/controllers/C50C_V4_3_Schematic_Reference.pdf",
+      "original_sha256": "53ffc6a1f396084ffda11ee8f209c2592b06c0fb720ad0356bb672aedd2aa681"
+    },
+    {
+      "public_path": "01_Products/LSR550/Electrical/LSR550_2WD_Electrical_Wiring_Diagram_EN.pdf",
+      "sha256": "2808e775ac367ad004ef8dd2b8e0ada5aaa41022f0aa0771add3cea33f2e9233",
+      "name": "LSR550_2WD",
+      "original_path": "electrical/LSR550/LSR550_2WD_Electrical_Wiring_Diagram_EN.pdf",
+      "original_sha256": "2808e775ac367ad004ef8dd2b8e0ada5aaa41022f0aa0771add3cea33f2e9233"
+    },
+    {
+      "public_path": "01_Products/LSR550/Electrical/LSR550_4WD_Electrical_Wiring_Diagram_EN.pdf",
+      "sha256": "d6bb42b9a34ec1880cdbaea929256e1cfb779f0d6fdf14088e426a849dfdeeec",
+      "name": "LSR550_4WD",
+      "original_path": "electrical/LSR550/LSR550_4WD_Electrical_Wiring_Diagram_EN.pdf",
+      "original_sha256": "d6bb42b9a34ec1880cdbaea929256e1cfb779f0d6fdf14088e426a849dfdeeec"
+    },
+    {
+      "public_path": "03_Shared_Resources/CAD/controllers/C30D_V2_1.step",
+      "sha256": "1549bba9fdde16fe06cd4d3f7a43cdb99afe1681586afd3736663391b88245ef",
+      "name": "C30D_V2_1",
+      "original_path": "cad/controllers/C30D_V2_1.step",
+      "original_sha256": "1549bba9fdde16fe06cd4d3f7a43cdb99afe1681586afd3736663391b88245ef"
+    }
+  ],
+  "layout_note": "Paths and current hashes reflect the numbered layout; original fields preserve the historical source snapshot. Release tags and assets are unchanged."
+}

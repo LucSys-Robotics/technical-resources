@@ -1,0 +1,378 @@
+{
+  "release_tag": "development-source-20261123",
+  "release_commit": "e29c53cac18f092d1cca36c5ee5101aa954cab2c",
+  "files": [
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/README.md",
+      "sha256": "6c1c2d152f718a0fc97a19a9e949bbb7bc994f3369cc211d49999d5fbe1f9270",
+      "size": 1290,
+      "original_path": "ros2/README.md",
+      "original_sha256": "e7415362c3c13d6b1729320ee9217612d11fafbe8b73a405137ec6bec475805f"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/NOTICE.md",
+      "sha256": "57a5f8a674143778f8cc2a911ea84b0e5d333675e729c577f44f232f2ad6c501",
+      "size": 439,
+      "original_path": "ros2/chassis-drivers/humble-20260903/NOTICE.md",
+      "original_sha256": "5361b5b12035c4bdbfa308a522f88389007f852a70e3c199b031d2edc5df58d1"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/README.md",
+      "sha256": "4a50601b29501e291fa5759040bc10c26164ef5800f942f5b12229e685f99f41",
+      "size": 4097,
+      "original_path": "ros2/chassis-drivers/humble-20260903/README.md",
+      "original_sha256": "26968ff71209f451f2e6399c69310a812672e5c10ead64feea320da78885799c"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/VALIDATION.md",
+      "sha256": "46c96b62dba6fe01532494c7366e2d9fb25a0e52fe74a6de7c8b37925f1fd2b6",
+      "size": 1222,
+      "original_path": "ros2/chassis-drivers/humble-20260903/VALIDATION.md",
+      "original_sha256": "46c96b62dba6fe01532494c7366e2d9fb25a0e52fe74a6de7c8b37925f1fd2b6"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/CMakeLists.txt",
+      "sha256": "0b9c30bcfd5f5110633416bb46976aa3b318c447c6e71739e000e8973d4c5b7c",
+      "size": 3163,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/CMakeLists.txt",
+      "original_sha256": "0b9c30bcfd5f5110633416bb46976aa3b318c447c6e71739e000e8973d4c5b7c"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/NOTICE.md",
+      "sha256": "43ad4201876ebe09ca97033e0937e4bbacda34c79eda18bbc449513b9e35242d",
+      "size": 442,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/NOTICE.md",
+      "original_sha256": "b6299e95aaa35663d346cd6f55ed78bf2ab104a5c60c48f3d00f19a0dd84ef3d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/camera_info.yaml",
+      "sha256": "c142cd2f6305b369d365dabbeadf4b1ab14c8749f228e1666340212d3f3c1cb1",
+      "size": 655,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/camera_info.yaml",
+      "original_sha256": "c142cd2f6305b369d365dabbeadf4b1ab14c8749f228e1666340212d3f3c1cb1"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf.yaml",
+      "sha256": "0f622c8a0e79a597e80fead1d5baaf77508e54d263f03fc8d34f93229be9cc02",
+      "size": 13221,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf.yaml",
+      "original_sha256": "0f622c8a0e79a597e80fead1d5baaf77508e54d263f03fc8d34f93229be9cc02"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf_carto.yaml",
+      "sha256": "0713a6c2239dac69a6910fb0b2d74f8b1e620f9c25b4c3b824491e5f62f88398",
+      "size": 13228,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf_carto.yaml",
+      "original_sha256": "0713a6c2239dac69a6910fb0b2d74f8b1e620f9c25b4c3b824491e5f62f88398"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf_nav.yaml",
+      "sha256": "6ccaee6760c3a8bdef17a427ac0738c1a7c61af0d420e9f3406b1e39fb39faeb",
+      "size": 13210,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/ekf_nav.yaml",
+      "original_sha256": "6ccaee6760c3a8bdef17a427ac0738c1a7c61af0d420e9f3406b1e39fb39faeb"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/imu.yaml",
+      "sha256": "81c0aa390b15db17a3e9cd49e7eca161a87b0c27792ea82f8dcca2d6f7065cb6",
+      "size": 189,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/imu.yaml",
+      "original_sha256": "81c0aa390b15db17a3e9cd49e7eca161a87b0c27792ea82f8dcca2d6f7065cb6"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/lucsys_param.yaml",
+      "sha256": "76128430d58c96f216c3aacd5770384ee08b75e8e8f178e59843ae65b4c52f74",
+      "size": 1460,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/lucsys_param.yaml",
+      "original_sha256": "76128430d58c96f216c3aacd5770384ee08b75e8e8f178e59843ae65b4c52f74"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/lucsys_param_back.yaml",
+      "sha256": "46ac7dd6072d632ac5d653c8508b2853d00fa85adf1e5d85774fb8ec597529d3",
+      "size": 2058,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/lucsys_param_back.yaml",
+      "original_sha256": "46ac7dd6072d632ac5d653c8508b2853d00fa85adf1e5d85774fb8ec597529d3"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/robot_model.yaml",
+      "sha256": "669fe6df40411dd88250f57253c2af034bc9983fd47ff8ee05e0f2d56d584982",
+      "size": 2568,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/config/robot_model.yaml",
+      "original_sha256": "669fe6df40411dd88250f57253c2af034bc9983fd47ff8ee05e0f2d56d584982"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/include/lucsys_chassis_driver/Quaternion_Solution.h",
+      "sha256": "edb6b9001a0a1261ca548ca0ffd87072c889f714b8f52c9e10acf37acbbeec5c",
+      "size": 876,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/include/lucsys_chassis_driver/Quaternion_Solution.h",
+      "original_sha256": "edb6b9001a0a1261ca548ca0ffd87072c889f714b8f52c9e10acf37acbbeec5c"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/include/lucsys_chassis_driver/lucsys_chassis.h",
+      "sha256": "1ce24b9cf722f6e6063fa5c318a4c4f1d43061ca53d5eb97f991eec42c19062f",
+      "size": 12776,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/include/lucsys_chassis_driver/lucsys_chassis.h",
+      "original_sha256": "1ce24b9cf722f6e6063fa5c318a4c4f1d43061ca53d5eb97f991eec42c19062f"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/base_serial.launch.py",
+      "sha256": "d53afe6c691f0f08bcd844d73204eacec83f1ffc46f542858670c43aef361691",
+      "size": 3776,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/base_serial.launch.py",
+      "original_sha256": "d53afe6c691f0f08bcd844d73204eacec83f1ffc46f542858670c43aef361691"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/imu_processor.launch.py",
+      "sha256": "0b29a20dbea402cb0e9b1c8039230451795a2cfd4b027f8ba30a5422cc649549",
+      "size": 702,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/imu_processor.launch.py",
+      "original_sha256": "0b29a20dbea402cb0e9b1c8039230451795a2cfd4b027f8ba30a5422cc649549"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_camera.launch.py",
+      "sha256": "d58ca6d3b702ca5ec164408c81d0566d4d34e5b3991a8e09e45ab01bcd78db68",
+      "size": 3836,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_camera.launch.py",
+      "original_sha256": "d58ca6d3b702ca5ec164408c81d0566d4d34e5b3991a8e09e45ab01bcd78db68"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_chassis_driver.launch.py",
+      "sha256": "be71d2b945455f752f05438575726c90c31b4ca48e0e3be5cbbc00379a1c0c0d",
+      "size": 1809,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_chassis_driver.launch.py",
+      "original_sha256": "be71d2b945455f752f05438575726c90c31b4ca48e0e3be5cbbc00379a1c0c0d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_ekf.launch.py",
+      "sha256": "e6373894fac25f7e411e1d98207f227c54a42ac4d0e07ebf983e1fe7427dfc6d",
+      "size": 3035,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_ekf.launch.py",
+      "original_sha256": "e6373894fac25f7e411e1d98207f227c54a42ac4d0e07ebf983e1fe7427dfc6d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_lidar.launch.py",
+      "sha256": "02396325f185af79225d59bc58e9c98b2dd3e9c063fc98863f02b7502990e18a",
+      "size": 7483,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_lidar.launch.py",
+      "original_sha256": "02396325f185af79225d59bc58e9c98b2dd3e9c063fc98863f02b7502990e18a"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_sensors.launch.py",
+      "sha256": "62b2900c7efa9a5ccebcb9be575543ec477a6952d5de845d1456b3b42ef45f66",
+      "size": 1692,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/lucsys_sensors.launch.py",
+      "original_sha256": "62b2900c7efa9a5ccebcb9be575543ec477a6952d5de845d1456b3b42ef45f66"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/robot_mode_description.launch.py",
+      "sha256": "582cb5a54279d30885f4eaf35a2c88950fe2629ba57add0b56b1b8f6fc1ff98a",
+      "size": 3819,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/launch/robot_mode_description.launch.py",
+      "original_sha256": "582cb5a54279d30885f4eaf35a2c88950fe2629ba57add0b56b1b8f6fc1ff98a"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/msg/Position.msg",
+      "sha256": "efb7be732555e791a4506665776d39b4216c4d99d6869f7001c0cc1e7cec7e3d",
+      "size": 49,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/msg/Position.msg",
+      "original_sha256": "efb7be732555e791a4506665776d39b4216c4d99d6869f7001c0cc1e7cec7e3d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/package.xml",
+      "sha256": "4fce59d84948c0b656aa64d33e0a56257c6535222a1abe420bc8dfcbfbe3c337",
+      "size": 1724,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/package.xml",
+      "original_sha256": "4fce59d84948c0b656aa64d33e0a56257c6535222a1abe420bc8dfcbfbe3c337"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/ImuProcessor.cpp",
+      "sha256": "290dce75b3a7a68914f7869591fac164f96318ad985f5ef355d3bec12cea60a5",
+      "size": 3244,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/ImuProcessor.cpp",
+      "original_sha256": "290dce75b3a7a68914f7869591fac164f96318ad985f5ef355d3bec12cea60a5"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/Quaternion_Solution.cpp",
+      "sha256": "9f40afbf36e3127e49c8cf21a4fdeb3293d00aa72d3e7e6161062b09b3118cb1",
+      "size": 4033,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/Quaternion_Solution.cpp",
+      "original_sha256": "9f40afbf36e3127e49c8cf21a4fdeb3293d00aa72d3e7e6161062b09b3118cb1"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/lucsys_chassis.cpp",
+      "sha256": "76da2f479d47374e41497555b6ad0b7d442d993a2e84f49371832914f63ee4ec",
+      "size": 44287,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/src/lucsys_chassis.cpp",
+      "original_sha256": "76da2f479d47374e41497555b6ad0b7d442d993a2e84f49371832914f63ee4ec"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice.py",
+      "sha256": "f47eb5abf661d72b509aaea9cd2c84c6e080c4d8ccadd60c9b63e126b5213626",
+      "size": 1058,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice.py",
+      "original_sha256": "f47eb5abf661d72b509aaea9cd2c84c6e080c4d8ccadd60c9b63e126b5213626"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice_checker-1.0.dist-info/METADATA",
+      "sha256": "2eb43cf71ed043afed6a87c33540481ac2e52cd1f0e4ddf148a4552097c715a5",
+      "size": 63,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice_checker-1.0.dist-info/METADATA",
+      "original_sha256": "2eb43cf71ed043afed6a87c33540481ac2e52cd1f0e4ddf148a4552097c715a5"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice_checker-1.0.dist-info/entry_points.txt",
+      "sha256": "1c31b0aa4dadc6304ef1a6411aa2ef09cb708047b697ac9542a9b6545099cd7d",
+      "size": 95,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/notice_plugin/lucsys_notice_checker-1.0.dist-info/entry_points.txt",
+      "original_sha256": "1c31b0aa4dadc6304ef1a6411aa2ef09cb708047b697ac9542a9b6545099cd7d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_inverse_sqrt.py",
+      "sha256": "623c6eee0752872286f3e81524eb2e939120b98ac0f0cbe2869934b908bd558f",
+      "size": 2278,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_inverse_sqrt.py",
+      "original_sha256": "623c6eee0752872286f3e81524eb2e939120b98ac0f0cbe2869934b908bd558f"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_launch_contracts.py",
+      "sha256": "07be3011bcca91d536efac189b03864f90130d82332d8c3fc521eb967c7f610c",
+      "size": 4037,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_launch_contracts.py",
+      "original_sha256": "07be3011bcca91d536efac189b03864f90130d82332d8c3fc521eb967c7f610c"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_notice_policy.py",
+      "sha256": "a21e6b1e42f260098233435e45c17978b1fd3606818356b9baa31196c2d703c5",
+      "size": 1873,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_chassis_driver/test/test_notice_policy.py",
+      "original_sha256": "a21e6b1e42f260098233435e45c17978b1fd3606818356b9baa31196c2d703c5"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_robot_msg/CMakeLists.txt",
+      "sha256": "ca3090a312ca79a478815f15790bba5876db08e9ed90a4d3bb892c4dc9ff3efb",
+      "size": 670,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_robot_msg/CMakeLists.txt",
+      "original_sha256": "ca3090a312ca79a478815f15790bba5876db08e9ed90a4d3bb892c4dc9ff3efb"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_robot_msg/msg/Data.msg",
+      "sha256": "56a0e0da8274dc8cd2ead5bdd7f3596ef913a26cf358968d50f5531f0dc246d6",
+      "size": 30,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_robot_msg/msg/Data.msg",
+      "original_sha256": "56a0e0da8274dc8cd2ead5bdd7f3596ef913a26cf358968d50f5531f0dc246d6"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_robot_msg/msg/Supersonic.msg",
+      "sha256": "fa81d75b190aca3b31377f69872ef75e6bacb2d279c6c068882b468164aef79e",
+      "size": 183,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_robot_msg/msg/Supersonic.msg",
+      "original_sha256": "fa81d75b190aca3b31377f69872ef75e6bacb2d279c6c068882b468164aef79e"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/lucsys_robot_msg/package.xml",
+      "sha256": "fcfbf1e1a65a4bed589523a4d0b92d9d09e503f2ecdac94dd93d4dba44ce5cf3",
+      "size": 803,
+      "original_path": "ros2/chassis-drivers/humble-20260903/lucsys_robot_msg/package.xml",
+      "original_sha256": "fcfbf1e1a65a4bed589523a4d0b92d9d09e503f2ecdac94dd93d4dba44ce5cf3"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/CMakeLists.txt",
+      "sha256": "3880ad16cf227af29595f3815ecf43c645c41a7cccd0ed12b6a404139720cc4b",
+      "size": 1279,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/CMakeLists.txt",
+      "original_sha256": "3880ad16cf227af29595f3815ecf43c645c41a7cccd0ed12b6a404139720cc4b"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/README.md",
+      "sha256": "6bbde4ded95c12ed6a778aee5d1fdc09fc5869e37728e605cd708fad1ca482f4",
+      "size": 311,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/README.md",
+      "original_sha256": "6bbde4ded95c12ed6a778aee5d1fdc09fc5869e37728e605cd708fad1ca482f4"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/include/serial/impl/unix.h",
+      "sha256": "b5fb6fe5dc66aa262c4fcd602c677938bf9a65ddc2010c7b022c7aade1f36bc6",
+      "size": 4312,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/include/serial/impl/unix.h",
+      "original_sha256": "b5fb6fe5dc66aa262c4fcd602c677938bf9a65ddc2010c7b022c7aade1f36bc6"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/include/serial/impl/win.h",
+      "sha256": "416e11faeaae7df28f47e801a58cb1d9ac78d7413a43cb70830a2d1271a889fc",
+      "size": 3899,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/include/serial/impl/win.h",
+      "original_sha256": "416e11faeaae7df28f47e801a58cb1d9ac78d7413a43cb70830a2d1271a889fc"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/include/serial/serial.h",
+      "sha256": "f4dcb008056f41fbb80357da817959e8cf5e2f6d04fb79a416b4fedd68a8a0d7",
+      "size": 23702,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/include/serial/serial.h",
+      "original_sha256": "f4dcb008056f41fbb80357da817959e8cf5e2f6d04fb79a416b4fedd68a8a0d7"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/include/serial/v8stdint.h",
+      "sha256": "d1155ad61ee6583c90ce3abb174239fbb677627e8220fb8518c8d5e4d3d16e5d",
+      "size": 2257,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/include/serial/v8stdint.h",
+      "original_sha256": "d1155ad61ee6583c90ce3abb174239fbb677627e8220fb8518c8d5e4d3d16e5d"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/package.xml",
+      "sha256": "aadb544cccda9705cee5b9e4eccde74a645a34a1f7de4c432253540bc891b7fe",
+      "size": 1180,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/package.xml",
+      "original_sha256": "aadb544cccda9705cee5b9e4eccde74a645a34a1f7de4c432253540bc891b7fe"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_linux.cc",
+      "sha256": "f67417b8ba5fd2718f9a14d705f4f939132700f0a43ae647e9c58559681b4694",
+      "size": 7242,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_linux.cc",
+      "original_sha256": "f67417b8ba5fd2718f9a14d705f4f939132700f0a43ae647e9c58559681b4694"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_osx.cc",
+      "sha256": "19665d16a5bba094206f746f91811632abacad4f5bbe41232c9bcfe30731af79",
+      "size": 7202,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_osx.cc",
+      "original_sha256": "19665d16a5bba094206f746f91811632abacad4f5bbe41232c9bcfe30731af79"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_win.cc",
+      "sha256": "ddf2bda16022f97b64fa5170545a22a48da5c675f8e09e5863ec3897cd80e4bc",
+      "size": 3718,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/impl/list_ports/list_ports_win.cc",
+      "original_sha256": "ddf2bda16022f97b64fa5170545a22a48da5c675f8e09e5863ec3897cd80e4bc"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/impl/unix.cc",
+      "sha256": "afdc2b157831400116c45ed879f0eaaad450925ee0a15a2f033e362baecf11d2",
+      "size": 26194,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/impl/unix.cc",
+      "original_sha256": "afdc2b157831400116c45ed879f0eaaad450925ee0a15a2f033e362baecf11d2"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/impl/win.cc",
+      "sha256": "c2a1e36c1f25aa82e9c5242c0263941a93de664f60d48dbbec12c3ce7d1d9704",
+      "size": 15057,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/impl/win.cc",
+      "original_sha256": "c2a1e36c1f25aa82e9c5242c0263941a93de664f60d48dbbec12c3ce7d1d9704"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/src/serial.cc",
+      "sha256": "7702b646a57e8257db057272773f6a8e54b396a7d09b3d98a01040aa1cee805c",
+      "size": 8381,
+      "original_path": "ros2/chassis-drivers/humble-20260903/serial_ros2/src/serial.cc",
+      "original_sha256": "7702b646a57e8257db057272773f6a8e54b396a7d09b3d98a01040aa1cee805c"
+    },
+    {
+      "path": "03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/tests/serial_smoke.py",
+      "sha256": "bff0af461d5ab3318b01f23e7340319cd69b43692ba0c66a5e7f880be873da9c",
+      "size": 2543,
+      "original_path": "ros2/chassis-drivers/humble-20260903/tests/serial_smoke.py",
+      "original_sha256": "bff0af461d5ab3318b01f23e7340319cd69b43692ba0c66a5e7f880be873da9c"
+    }
+  ],
+  "layout_note": "Paths and current hashes reflect the numbered layout; original fields preserve the historical source snapshot. Release tags and assets are unchanged."
+}

@@ -1,9 +1,7 @@
 # STM32 development tools and references
 
-We recommend obtaining the current tools and manufacturer documentation directly from their official websites.
+**[Open the maintained document](../../../../01_Products/LSR3-Tracked/tutorials/STM32-Basics/Tool_and_Datasheet_Links.md)**
 
-- [STMicroelectronics](https://www.st.com/): STM32F103 datasheets, RM0008 reference manual, STM32CubeProgrammer and ST-LINK drivers.
-- [Arm Keil](https://www.keil.com/): MDK and device packs.
-- [SEGGER](https://www.segger.com/): J-Link tools and documentation.
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-Check the exact target device and board revision before building or connecting hardware.
+<a id="stm32-development-tools-and-references"></a>

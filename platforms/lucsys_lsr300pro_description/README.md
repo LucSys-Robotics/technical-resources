@@ -1,23 +1,7 @@
 # LucSys Robotics — LSR300pro
 
-**[Complete LSR300 Development Resources & Ordering](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/LSR300/README.md)** — STM32 source, ROS 2 driver, manuals, electrical references and product options.
+**[Open the maintained document](../../03_Shared_Resources/URDF_and_Mesh/lucsys_lsr300pro_description/README.md)**
 
-ROS 2 Humble robot description.
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-Extract this package into your ROS 2 workspace `src` directory, then run from the workspace root:
-
-```bash
-source /opt/ros/humble/setup.bash
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select lucsys_lsr300pro_description
-source install/setup.bash
-ros2 launch lucsys_lsr300pro_description display.launch.py
-```
-
-Select a configuration with `model:=<configuration>`. Use `gui:=false` for the non-interactive joint-state publisher, `rviz:=false` to disable RViz, and `use_sim_time:=true` only when a simulation clock is available.
-
-| Configuration | Product |
-| --- | --- |
-| `lsr300pro` | LSR300pro |
-
-The display launch publishes preview joint states. It does not start hardware drivers, motion control, navigation, MoveIt, or a physics simulator. Distribution authorization is described in LICENSE. Third-party attribution is retained in NOTICE.
+<a id="lucsys-robotics--lsr300pro"></a>

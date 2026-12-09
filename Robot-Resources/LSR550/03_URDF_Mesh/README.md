@@ -1,18 +1,7 @@
-# LSR550 — URDF & Mesh Downloads
+# Legacy download location
 
-**[Open the LSR550 main technical resource page](../../../models/LSR550/README.md)** for instructions and applicability. [All LSR550 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR550/README.md)**
 
-- [LSR550_2wd_URDF_Mesh.zip](LSR550_2wd_URDF_Mesh.zip)
-- [LSR550_4wd_premium_independent_suspension_URDF_Mesh.zip](LSR550_4wd_premium_independent_suspension_URDF_Mesh.zip)
-- [LSR550_4wd_premium_oscillating_axle_suspension_URDF_Mesh.zip](LSR550_4wd_premium_oscillating_axle_suspension_URDF_Mesh.zip)
-- [LSR550_akm_flagship_independent_suspension_URDF_Mesh.zip](LSR550_akm_flagship_independent_suspension_URDF_Mesh.zip)
-- [LSR550_akm_premium_oscillating_axle_suspension_URDF_Mesh.zip](LSR550_akm_premium_oscillating_axle_suspension_URDF_Mesh.zip)
-- [LSR550_akm_ultimate_oscillating_axle_suspension_URDF_Mesh.zip](LSR550_akm_ultimate_oscillating_axle_suspension_URDF_Mesh.zip)
-- [LSR550_mec_flagship_independent_suspension_URDF_Mesh.zip](LSR550_mec_flagship_independent_suspension_URDF_Mesh.zip)
-- [LSR550_mec_premium_independent_suspension_URDF_Mesh.zip](LSR550_mec_premium_independent_suspension_URDF_Mesh.zip)
-- [LSR550_mec_premium_oscillating_axle_suspension_URDF_Mesh.zip](LSR550_mec_premium_oscillating_axle_suspension_URDF_Mesh.zip)
-- [LSR550_mec_ultimate_oscillating_axle_suspension_URDF_Mesh.zip](LSR550_mec_ultimate_oscillating_axle_suspension_URDF_Mesh.zip)
-- [LSR550_omni_premium_URDF_Mesh.zip](LSR550_omni_premium_URDF_Mesh.zip)
-- [LSR550_omni_ultimate_URDF_Mesh.zip](LSR550_omni_ultimate_URDF_Mesh.zip)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr550--urdf--mesh-downloads"></a>

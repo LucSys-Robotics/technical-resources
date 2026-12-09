@@ -1,8 +1,7 @@
-# LSR180 — Electrical & Wiring Downloads
+# Legacy download location
 
-**[Open the LSR180 main technical resource page](../../../models/LSR180/README.md)** for instructions and applicability. [All LSR180 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR180/README.md)**
 
-- [C63A_V2_1_Schematic_Reference.pdf](C63A_V2_1_Schematic_Reference.pdf)
-- [C63A_V2_2_Schematic_Reference.pdf](C63A_V2_2_Schematic_Reference.pdf)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr180--electrical--wiring-downloads"></a>

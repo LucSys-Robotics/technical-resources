@@ -1,89 +1,22 @@
-<a id="lse550-development-resources"></a>
-
 # LSE550 | Technical Resources
 
-[All robot models](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/README.md) · [Development FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md) · [Technical documentation](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/README.md)
+**[Open the maintained document](../../01_Products/LSE550/README.md)**
 
-<a id="product-information--ordering"></a>
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-## Product Overview
-
-- [LSE550 Multi-Chassis Educational ROS Robot Platform](https://shop.lucsysrobotics.com/products/educational-robots-e550)
-
-Use the product page to choose the hardware package and ordering options. Match the source target and electrical revision to that configuration before building or connecting hardware.
-
-## 01. Getting Started
-
-- [Development manual](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LucSys_LSE550_LSV550_STM32_Chassis_Development_Manual.pdf)
-- [Hardware and system overview](../../Hardware_and_System_Overview.md)
-- [Configuration and environment selection](../../manuals/Compatibility_Matrix.md)
-- [Application Quick Start](../../ros2/applications/Quick_Start.md) — shared reference workflow; confirm the selected package requirements.
-- [Direct downloads for LSE550](../../Robot-Resources/LSE550/README.md)
-
-<a id="stm32-firmware-source"></a>
-
-## 02. STM32 Firmware
-
-Available source: C30D 2.0 GMR / 2026-09-21.
-
-| Resource | Link |
-| --- | --- |
-| STM32 source | [Browse project](https://github.com/LucSys-Robotics/technical-resources/blob/main/firmware/controllers/C30D/v2-gmr-20260921) |
-| STM32 download | [ZIP](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/lucsys_c30d_v2_gmr_20260921.zip) |
-| Compiler, target selection and flashing instructions | [Project guide](https://github.com/LucSys-Robotics/technical-resources/blob/main/firmware/controllers/C30D/v2-gmr-20260921/README.md#build-and-flash) |
-
-This reference is for the C30D 2.0 GMR encoder branch. Do not substitute it for a Hall-encoder or other controller variant.
-
-The selected project uses Keil MDK / ARM Compiler 5.06 update 7. Use the source project to build for the selected hardware.
-
-<a id="ros-2-driver"></a>
-
-## 03. ROS 2 Driver
-
-[Download the ROS 2 Humble driver ZIP](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/lucsys_ros2_humble_20260903.zip) · [Setup and interfaces](https://github.com/LucSys-Robotics/technical-resources/blob/main/ros2/chassis-drivers/humble-20260903/README.md)
-
-Includes the chassis driver, message definitions and serial dependency for Ubuntu 22.04 / ROS 2 Humble. Use the controller's matching serial protocol; chassis kinematics and encoder calibration are configured in STM32 firmware.
-
-[Communication protocol](../../manuals/LucSys_ROS2_STM32_Communication_Guide.pdf) · [Control and feedback interfaces](../../Control_and_Feedback_Interfaces.md)
-
-## 04. ROS 2 Applications
-
-[Browse shared applications by function](../../ros2/applications/README.md) for mapping, localization/navigation, charging, following, paths/GNSS, multi-robot systems and perception/interaction. Each entry links source, dependencies and usage. These are reference development resources; a link from this page does not confirm LSE550 compatibility, factory installation or vehicle validation. Select a matching environment and hardware before integration.
-
-<a id="urdf--mesh-downloads"></a>
-
-## 05. URDF & Simulation
-
-| Configuration | Model source and build / preview instructions | Download |
-| --- | --- | --- |
-| LSE550 | [lucsys_lse550_description](https://github.com/LucSys-Robotics/technical-resources/blob/main/platforms/lucsys_lse550_description/README.md) | [ZIP](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/lucsys_lse550_description.zip) |
-
-These packages provide robot geometry and display launch files. Install the separate ROS 2 driver above for the chassis interface.
-
-The linked display resources are for geometry and RViz preview; no Gazebo or Isaac Sim validation is established by this index.
-
+<a id="01-getting-started"></a>
+<a id="02-stm32-firmware"></a>
+<a id="03-ros-2-driver"></a>
+<a id="04-ros-2-applications"></a>
+<a id="05-urdf--simulation"></a>
+<a id="06-electrical--wiring"></a>
+<a id="08-faq--troubleshooting"></a>
+<a id="lse550--technical-resources"></a>
+<a id="lse550-development-resources"></a>
 <a id="manuals--electrical-connections"></a>
-
-## 06. Electrical & Wiring
-
-- [Electrical connection and revision references](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LSE550-LSV550/README.md)
-- [Controller schematics and selection](https://github.com/LucSys-Robotics/technical-resources/blob/main/electrical/controllers/README.md)
-- [ROS 2 / STM32 communication protocol](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LucSys_ROS2_STM32_Communication_Guide.pdf)
-
-Use drawings for the actual controller and hardware revision. A controller schematic is not a complete as-built robot wiring diagram. Verify directions, encoder feedback and stop behavior during controlled commissioning; software zero velocity is not physical power isolation.
-
-[SHA256 checksums for all source and model ZIPs](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/SHA256SUMS.txt). Public packages are directly downloadable; see the [FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md) for source contents, setup and integration boundaries.
-
+<a id="product-information--ordering"></a>
+<a id="product-overview"></a>
+<a id="ros-2-driver"></a>
 <a id="shared-deployment-and-development-guidance"></a>
-
-## 08. FAQ & Troubleshooting
-
-[Compatibility matrix](../../manuals/Compatibility_Matrix.md) · [Compute deployment](../../manuals/compute/README.md) · [Application availability](../../ros2/applications/README.md) · [Troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Software use policy](../../SOFTWARE_USE_POLICY.md)
-
-These links reuse shared guidance; application compatibility and factory installation remain configuration-specific.
-
-[Technical FAQ](../../FAQ.md) · [Hardware and chassis troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Technical support](https://shop.lucsysrobotics.com/)
-
-For support, provide the model/configuration, controller and firmware revision, OS/ROS versions, symptom and redacted logs.
-
-Maintained by LucSys Robotics.
+<a id="stm32-firmware-source"></a>
+<a id="urdf--mesh-downloads"></a>

@@ -1,9 +1,5 @@
-# ROS 2 Drivers — Resource Links
+# Previous navigation entry
 
-- [ROS 2 library](../../ros2/README.md)
-- [Humble chassis driver: installation and interfaces](../../ros2/chassis-drivers/humble-20260903/README.md)
-- [Control and feedback interfaces](../../Control_and_Feedback_Interfaces.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-Use the linked documentation for the exact product, hardware revision and software version. Shared access does not imply interchangeable configurations.
-
-[All shared resources](../README.md) · [Resource center](../../README.md)
+<a id="ros-2-drivers--resource-links"></a>

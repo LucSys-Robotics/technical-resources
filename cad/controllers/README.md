@@ -1,9 +1,7 @@
 # Controller mechanical references
 
-- [C30D V2.1 STEP model](C30D_V2_1.step), file dated 2025-12-16.
+**[Open the maintained document](../../03_Shared_Resources/CAD/controllers/README.md)**
 
-This is a controller PCB assembly reference, not a chassis, chassis top plate or complete robot model. Match the exact physical board before using its geometry. It is not a model for C30D V2.2/V2.3 or another controller revision.
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-The STEP data, dimensions, coordinates, assembly names and translator attribution are unchanged. The file was reopened and rendered with F3D/OpenCascade; all STEP entity references resolved. That verifies readability, not dimensional accuracy against a physical board or fit in every robot.
-
-[Electrical references](../../electrical/controllers/README.md) · [Robot description packages](../../README.md#ros-2-humble-platform-downloads)
+<a id="controller-mechanical-references"></a>

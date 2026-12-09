@@ -1,8 +1,7 @@
-# LSE550 — Electrical & Wiring Downloads
+# Legacy download location
 
-**[Open the LSE550 main technical resource page](../../../models/LSE550/README.md)** for instructions and applicability. [All LSE550 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSE550/README.md)**
 
-- [C30D_V2_2_Schematic_Reference.pdf](C30D_V2_2_Schematic_Reference.pdf)
-- [C30D_V2_3_Schematic_Reference.pdf](C30D_V2_3_Schematic_Reference.pdf)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lse550--electrical--wiring-downloads"></a>

@@ -1,0 +1,21 @@
+wheeltec_jetracer:
+  ros__parameters:
+    normal_vel: 0.15                # Normal robot speed.
+    STEERING_GAIN: 0.7            # Source steering-gain suggestions: (normal_vel, STEERING_GAIN) = (0.1,0.6)/(0.15,1.1)/(0.2,1.1); not configuration-verified settings.
+    STEERING_BIAS: 0.00           # Lane-center adjustment: increasing STEERING_BIAS shifts left; decreasing it shifts right. Negative values are allowed.
+    GOAL_X_MIN: -1.0
+    GOAL_X_MAX: 1.0
+    light_timeout: 1.0
+    video: "/dev/Astra_Pro"                      # Camera device: /dev/Astra_Pro for a Pro camera; /dev/RgbCam for an RGB-only camera.
+    if_akm_yes_or_no: "no"
+
+# Duration of the right-turn action.
+    turnright_1: 3.0      # Straight-driving duration.
+    turnright_2: 8.0       # Right-turn duration after driving straight.
+
+# Parking-action duration.
+    mec_duration: 3.5      # For a Mecanum robot, follow the line briefly after detecting the sign.
+    parkin_1: 10.0         # Drive straight briefly after detecting the sign; Mecanum does not use this parameter.
+    parkin_2: 4.9          # Reverse-parking duration.
+    parkin_3: 3.2          # Reverse a distance after entering the parking space.
+    parkin_4: 4.9          # Right-turn duration when leaving the parking space.

@@ -1,8 +1,7 @@
-# LSE550 — Technical Manuals Downloads
+# Legacy download location
 
-**[Open the LSE550 main technical resource page](../../../models/LSE550/README.md)** for instructions and applicability. [All LSE550 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSE550/README.md)**
 
-- [LucSys_LSE550_LSV550_STM32_Chassis_Development_Manual.pdf](LucSys_LSE550_LSV550_STM32_Chassis_Development_Manual.pdf)
-- [LucSys_ROS2_STM32_Communication_Guide.pdf](LucSys_ROS2_STM32_Communication_Guide.pdf)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lse550--technical-manuals-downloads"></a>

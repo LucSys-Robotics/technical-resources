@@ -1,10 +1,5 @@
-# Technical Manuals — Resource Links
+# Previous navigation entry
 
-- [Manual library](../../manuals/README.md)
-- [Hardware and system overview](../../Hardware_and_System_Overview.md)
-- [Compute deployment](../../manuals/compute/README.md)
-- [Sensor installation and configuration](../../manuals/sensors/README.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-Use the linked documentation for the exact product, hardware revision and software version. Shared access does not imply interchangeable configurations.
-
-[All shared resources](../README.md) · [Resource center](../../README.md)
+<a id="technical-manuals--resource-links"></a>

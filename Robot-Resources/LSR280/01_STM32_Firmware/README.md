@@ -1,7 +1,7 @@
-# LSR280 — STM32 Firmware Downloads
+# Legacy download location
 
-**[Open the LSR280 main technical resource page](../../../models/LSR280/README.md)** for instructions and applicability. [All LSR280 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR280/README.md)**
 
-- [LSR280_C63A_Source_20261013.zip](LSR280_C63A_Source_20261013.zip)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr280--stm32-firmware-downloads"></a>

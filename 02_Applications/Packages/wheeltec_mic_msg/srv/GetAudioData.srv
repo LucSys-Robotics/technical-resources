@@ -1,0 +1,8 @@
+# wheeltec_mic_msg/srv/GetAudioData.srv
+int8  mode         # 0 disables raw audio output; 1 enables it.
+uint32 duration_sec
+---
+# Response.
+bool success
+string message
+uint32 file_size
