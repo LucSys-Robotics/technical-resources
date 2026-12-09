@@ -1,3 +1,5 @@
+<a id="browse-by-product"></a>
+
 # LucSys Robotics — Resources by model
 
 Choose your model below. Each entry brings together the ROS 2 driver, robot-description packages, STM32 source status and build instructions. Shared source is linked once, not copied into model folders. LSR3 Tracked uses its existing Products page as its single main guide.

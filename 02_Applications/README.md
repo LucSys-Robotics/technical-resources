@@ -1,3 +1,5 @@
+<a id="browse-by-application"></a>
+
 # ROS 2 applications and development resources
 
 This collection includes **37 source packages**: `auto_relocalization` and 36 other application/support packages. Each package retains its build metadata, interfaces and required lawful resources; external sensor SDKs, model weights and upstream frameworks are identified separately.

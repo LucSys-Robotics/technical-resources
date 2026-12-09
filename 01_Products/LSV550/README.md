@@ -1,3 +1,5 @@
+<a id="lsv550--resource-links"></a>
+
 <a id="lsv550-development-resources"></a>
 
 # LSV550 | Technical Resources

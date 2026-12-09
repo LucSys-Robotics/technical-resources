@@ -1,3 +1,5 @@
+<a id="lsr180--resource-links"></a>
+
 <a id="lsr180-development-resources"></a>
 
 # LSR180 | Technical Resources
