@@ -1,3 +1,5 @@
+<a id="lse550--resource-links"></a>
+
 <a id="lse550-development-resources"></a>
 
 # LSE550 | Technical Resources

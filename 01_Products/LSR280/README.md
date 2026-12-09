@@ -1,3 +1,5 @@
+<a id="lsr280--resource-links"></a>
+
 <a id="lsr280-development-resources"></a>
 
 # LSR280 | Technical Resources

@@ -1,3 +1,5 @@
+<a id="lsr200auto--resource-links"></a>
+
 <a id="lsr200auto-development-resources"></a>
 
 # LSR200Auto | Technical Resources

@@ -1,3 +1,5 @@
+<a id="lsr3-tracked--resource-links"></a>
+
 # LSR3 Tracked | Technical Resources
 
 [All products](../README.md) · [Technical resource home](../../README.md)
