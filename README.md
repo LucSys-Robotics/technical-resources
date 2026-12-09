@@ -1,5 +1,7 @@
 # LucSys Robotics — Technical Resources
 
+Use this repository for development resources, interfaces, integration and troubleshooting. Product specifications, sales configurations and purchasing information are maintained in the [LucSys Robotics store](https://shop.lucsysrobotics.com/).
+
 Find your robot first, then select the matching firmware, drivers, models and development guides. Shared source is maintained once; product pages bring together the resources for each platform.
 
 ## Browse by Product

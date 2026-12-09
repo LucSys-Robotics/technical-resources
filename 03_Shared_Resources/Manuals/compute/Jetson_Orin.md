@@ -1,6 +1,6 @@
 # Jetson Orin deployment boundaries
 
-Evidence: supplier Orin manual V5.0 dated 2026-03-13, WT carrier documentation, and the JP6.2-named Humble source snapshot dated 20260903. This is a documented workflow, not a tested recovery procedure or a universal Jetson image.
+Applies to the Orin V5.0 deployment workflow, WT carrier documentation and the JP6.2-named Humble source snapshot (20260903). This is a documented workflow, not a tested recovery procedure or a universal Jetson image.
 
 ## Select the platform
 
@@ -12,7 +12,7 @@ WT Orin Super carrier documentation distinguishes V1.0, V1.1 and V1.1.1 GPIO/con
 
 1. Obtain the module/carrier-supported JetPack package and board-specific instructions through [NVIDIA's downloads](https://developer.nvidia.com/embedded/downloads) and the carrier manufacturer. Select the exact release; do not choose a newer release solely by date.
 2. Back up application data, sensor calibration and network settings privately. Select the correct recovery interface and target storage using the exact board manual.
-3. Use the official supported installation process for a new module or version migration. Supplier-specific flash bundles are not included here; no substitute command or download is implied.
+3. Use the official supported installation process for a new module or version migration. Board-specific flash bundles are not included here; no substitute command or download is implied.
 4. Boot and verify storage, power, USB and network before installing ROS. Use the matching ROS distribution and architecture.
 5. Build the selected [public chassis packages](../../ROS2_Drivers/chassis-drivers/humble-20260903/README.md), then add only licensed, matched sensor/application dependencies.
 

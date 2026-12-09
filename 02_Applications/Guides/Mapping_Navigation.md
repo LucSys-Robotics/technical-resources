@@ -1,6 +1,6 @@
 # Mapping, localization and navigation
 
-Evidence: Humble Orin source snapshot 20260903, package manifests, launch files and configuration. The [source catalog](../README.md) now provides the application packages under the Software Usage policy. Install matched upstream mapping/navigation dependencies separately. None of these new application workflows was executed during preparation.
+This guide covers the Humble Orin source snapshot (20260903), its package manifests, launch files and configuration. The [source catalog](../README.md) now provides the application packages under the Software Usage policy. Install matched upstream mapping/navigation dependencies separately. These application workflows are not runtime- or hardware-verified.
 
 ## Choose the task
 

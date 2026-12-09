@@ -12,7 +12,7 @@
 
 - [LSR200 Industrial 4WD ROS Research Robot Platform](https://shop.lucsysrobotics.com/products/lsr200-industrial-4wd-mobile-robot-platform)
 
-Use the product page to choose the hardware package and ordering options. Match the source target and electrical revision to that configuration before building or connecting hardware.
+See the product page for specifications, package contents and ordering. Match the source target and electrical revision to that configuration before building or connecting hardware.
 
 ## 01. Getting Started
 

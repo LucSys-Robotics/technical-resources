@@ -16,15 +16,11 @@
 - [LSR550 Ackermann ROS 2 UGV Research Platform](https://shop.lucsysrobotics.com/products/lsr550-ackermann-ros2-ugv)
 - [LSR550 MEC Mecanum ROS 2 Research Robot Platform](https://shop.lucsysrobotics.com/products/ros-research-robot-r550mecanum-wheel)
 
-Use the product page to choose the hardware package and ordering options. Match the source target and electrical revision to that configuration before building or connecting hardware.
+See the product page for specifications, package contents and ordering. Match the source target and electrical revision to that configuration before building or connecting hardware.
 
-### Standard battery specification
+<a id="standard-battery-specification"></a>
 
-Confirmed by the LucSys user on 2026-12-07: **24 V, 6000 mAh (6 Ah), LiFePO4**.
-
-This standard battery specification applies to LSR550 2WD, 4WD, ACM (Ackermann), MEC and OMNI across their chassis and sales configurations. The user separately confirmed the same standard battery for LSR550A on the same date.
-
-Endurance varies depending on chassis configuration, payload, onboard electronics and operating conditions. This battery specification does not establish a verified 24 V auxiliary power output, available current for external devices or AGX Orin compatibility. Other robot series do not inherit these specifications.
+For battery specifications and available configurations, see the linked product page. Before powering external devices, verify the actual auxiliary output voltage, current rating and connector pinout; battery voltage alone does not establish an auxiliary supply or compute-module compatibility.
 
 ## 01. Getting Started
 

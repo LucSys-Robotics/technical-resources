@@ -1,6 +1,6 @@
 # Firmware selection and version matching
 
-Use the [existing firmware index](../STM32_Firmware/README.md), [build guides](../STM32_Firmware/build/README.md) and [model downloads](../../01_Products/README.md). The newly supplied C50C 20261104 default archive matches the already-reviewed original; there is no evidence requiring a replacement release.
+Use the [existing firmware index](../STM32_Firmware/README.md), [build guides](../STM32_Firmware/build/README.md) and [model downloads](../../01_Products/README.md). Use the existing C50C 20261104 release for the matching controller configuration.
 
 ## Select before building or flashing
 
@@ -10,7 +10,7 @@ The current LSR550 C50C reference uses STM32F407VE and Keil ARM Compiler 5.06 up
 
 ## Revision and branch limits
 
-Supplier C50A/B/C documentation records motor IO changes: the B-motor selection changes between PB15 and PC0 across C50A/B, and the D-motor selection changes between PA4/PA5 and PC12/PA8 across C50B/C. These are revision distinctions, not instructions to rewire a board. Follow the exact drawing and project.
+C50A/B/C controller revisions have different motor IO assignments: the B-motor selection changes between PB15 and PC0 across C50A/B, and the D-motor selection changes between PA4/PA5 and PC12/PA8 across C50B/C. These are revision distinctions, not instructions to rewire a board. Follow the exact drawing and project.
 
 Hall, GMR, open-loop and eight-drive master/slave branches are not interchangeable defaults. Eight-drive requires its documented paired topology; selecting a four-wheel target and changing a name is insufficient. Legacy F103/F405/F407 and wireless-bootloader projects remain separate. Special branch board/encoder mappings and tool redistribution rights are unresolved, so no new downloads are offered for them.
 
@@ -20,6 +20,6 @@ Before an Ackermann update, record the vehicle's actual steering center/zero and
 
 ## Acceptance after an authorized update
 
-Verify the reported firmware/TYPE, correct feedback direction and sensor readings before motion. Use the exact configuration's commissioning procedure with physical stop access. Confirm communication loss, emergency stop and power isolation according to the delivered hardware/firmware evidence; a ROS timeout does not prove these functions. No firmware compilation, flashing or vehicle validation was performed for the new documentation.
+Verify the reported firmware/TYPE, correct feedback direction and sensor readings before motion. Use the exact configuration's commissioning procedure with physical stop access. Confirm communication loss, emergency stop and power isolation according to the delivered hardware/firmware evidence; a ROS timeout does not prove these functions. This guide does not establish firmware build, flashing or vehicle validation.
 
 See [hardware troubleshooting](Hardware_Troubleshooting.md) for faults; do not use diagnostic firmware that disables self-checks as a routine repair.

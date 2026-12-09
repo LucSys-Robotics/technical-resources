@@ -21,7 +21,7 @@ No generic launch command is provided for held SDK/model combinations: the requi
 
 ## Troubleshooting and rights
 
-For import or shared-library failures, check architecture and runtime/accelerator ABI. For no detections or speech, check the actual input stream and model/voice file before tuning behavior. For cloud errors, establish service availability and your own authorized account without sharing tokens in logs. Some supplied examples contain suspected embedded credentials; credential-bearing originals are excluded and selected application copies use external credentials. No credential was used or tested during preparation.
+For import or shared-library failures, check architecture and runtime/accelerator ABI. For no detections or speech, check the actual input stream and model/voice file before tuning behavior. For cloud errors, establish service availability and your own authorized account without sharing tokens in logs. Cloud integrations require your own credentials through the documented environment variables or configuration. Keep credentials out of source control and logs; authentication and service operation have not been runtime-verified.
 
 A detector, body tracker or gesture example does not prove biometric identity tracking. A speech command example does not certify reliable robot control in noise. Evaluate accuracy, false triggers, data handling and loss-of-input behavior separately. Check [Ultralytics licensing guidance](https://docs.ultralytics.com/help/FAQ/) and each component's own license before commercial use or redistribution; the [LucSys policy](../../SOFTWARE_USE_POLICY.md) cannot grant third-party rights.
 

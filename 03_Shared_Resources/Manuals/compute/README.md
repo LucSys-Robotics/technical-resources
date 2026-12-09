@@ -18,7 +18,7 @@ For a new installation, install the selected board's supported OS first, then RO
 4. Verify one chassis driver, measured TF, odometry and actual sensors before adding applications.
 5. Keep the previous working disk/backup until recovery and configuration restoration have been tested.
 
-Use the [existing Humble chassis guide](../../ROS2_Drivers/chassis-drivers/humble-20260903/README.md) rather than importing the whole supplier workspace. A clean OS plus the public driver does not include navigation, cameras, charging, speech or vision SDKs automatically.
+Use the [existing Humble chassis guide](../../ROS2_Drivers/chassis-drivers/humble-20260903/README.md) when integrating the chassis interface. A clean OS plus the public driver does not include navigation, cameras, charging, speech or vision SDKs automatically.
 
 ## Tools and host drivers
 

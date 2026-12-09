@@ -1,6 +1,6 @@
 # Charging application integration
 
-Evidence: the inspected Humble `auto_recharge_ros2` source and its dependencies. The authorized [auto_recharge_ros2 reference package](../Packages/auto_recharge_ros2/README.md) is included. Charger hardware/firmware mapping and vehicle validation remain Unverified; source delivery does not establish an installed charging feature.
+This guide covers the Humble `auto_recharge_ros2` source and its dependencies. The [auto_recharge_ros2 reference package](../Packages/auto_recharge_ros2/README.md) is included. Charger hardware/firmware mapping and vehicle validation remain Unverified; source delivery does not establish an installed charging feature.
 
 ## Separate the functions
 
@@ -38,4 +38,4 @@ The low-voltage branch counts more than five low readings while not charging, ca
 
 The `q` path may skip map navigation after at least three IR indications. After a successful map goal, an IR indication enables docking; otherwise the source initiates a rotation search and stops after its configured search condition. Near-field control is handed off through controller-specific flags and firmware feedback. Inspect `auto_recharger.py` callbacks and `Pub_Recharger_Flag`; no generic docking algorithm or universal charger protocol is supplied.
 
-The inspected original and existing public base source both leave the `/set_charge` service server commented out. The application client remains present, so the `t`/`y` service test path is not available from that driver as-is. No safety-sensitive server was enabled by this preparation. Feedback-loss, map-change, failed-navigation, IR-loss, contact/current and stop behavior still require matched-hardware validation.
+The public base driver leaves the `/set_charge` service server commented out. The application client remains present, so the `t`/`y` service test path is not available from that driver as-is. The server remains disabled in this reference implementation. Feedback-loss, map-change, failed-navigation, IR-loss, contact/current and stop behavior still require matched-hardware validation.
