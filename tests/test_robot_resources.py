@@ -81,6 +81,33 @@ class ResourceTests(unittest.TestCase):
             with self.assertRaises(ValueError): sync.run(root, dict(self.manifest, entries=[e]), 'sync', root)
             self.assertFalse((root / e['target']).exists())
 
+    def test_navigation_readmes_preserved_by_sync(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / 'manuals/test.pdf'
+            source.parent.mkdir()
+            source.write_bytes(b'original test fixture')
+            e = dict(self.manifest['entries'][0], source_kind='repository', source='manuals/test.pdf', target='Robot-Resources/LSR100/05_Manuals/test.pdf', model='LSR100', category='05_Manuals', size=source.stat().st_size, sha256=hashlib.sha256(source.read_bytes()).hexdigest(), source_url='https://raw.githubusercontent.com/LucSys-Robotics/technical-resources/'+self.manifest['repository_commit']+'/manuals/test.pdf')
+            m = dict(self.manifest, entries=[e])
+            paths = ['Robot-Resources/README.md', 'Robot-Resources/LSR100/README.md', 'Robot-Resources/LSR100/05_Manuals/README.md']
+            for relative in paths:
+                p = root / relative
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('Navigation must remain untouched')
+            sync.run(root, m, 'sync', root)
+            sync.run(root, m, 'check', root)
+            for relative in paths:
+                self.assertEqual((root / relative).read_text(), 'Navigation must remain untouched')
+            extra = root / 'Robot-Resources/Unknown/README.md'
+            extra.parent.mkdir()
+            extra.write_text('Unmanaged')
+            with self.assertRaises(ValueError): sync.run(root, m, 'check', root)
+            extra.unlink()
+            p = root / paths[0]
+            p.unlink()
+            p.symlink_to(source)
+            with self.assertRaises(ValueError): sync.run(root, m, 'check', root)
+
     def test_unmanaged_files_preserved_and_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td); p = root / 'Robot-Resources/unmanaged.txt'

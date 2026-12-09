@@ -84,8 +84,13 @@ def run(root, manifest, mode, cache):
     targets = validate_manifest(manifest)
     folder = root / 'Robot-Resources'
     existing = {str(p.relative_to(root)) for p in folder.rglob('*') if p.is_file() or p.is_symlink()}
-    if existing - targets:
-        raise ValueError(f'Unmanaged customer files: {sorted(existing - targets)}')
+    navigation = {'Robot-Resources/README.md'}
+    navigation.update(f'Robot-Resources/{model}/README.md' for model in manifest['models'])
+    navigation.update(str(PurePosixPath(target).parent / 'README.md') for target in targets)
+    unexpected = existing - targets - navigation
+    unsafe_navigation = {p for p in existing & navigation if (root / p).is_symlink()}
+    if unexpected or unsafe_navigation:
+        raise ValueError(f'Unmanaged customer files: {sorted(unexpected | unsafe_navigation)}')
     # Preflight all existing copies and sources before writing anything.
     sources = {}
     verified = set()

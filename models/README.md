@@ -1,6 +1,6 @@
 # LucSys Robotics — Resources by model
 
-Choose your model below. Each entry brings together the ROS 2 driver, robot-description packages, STM32 source status and build instructions. Shared source is linked once, not copied into model folders.
+Choose your model below. Each entry brings together the ROS 2 driver, robot-description packages, STM32 source status and build instructions. Shared source is linked once, not copied into model folders. LSR3 Tracked uses its existing Products page as its single main guide.
 
 Select the controller revision, firmware target and hardware configuration before use. Each model page links its product options, source packages and technical documentation.
 
@@ -16,6 +16,8 @@ Select the controller revision, firmware target and hardware configuration befor
 | [LSR550A](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/LSR550A/README.md) | 2 | V1 / V2 / V2.1 version selector |
 | [LSE550](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/LSE550/README.md) | 1 | C30D 2.0 GMR / 2026-09-21 |
 | [LSV550](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/LSV550/README.md) | 1 | C30D 2.0 GMR / 2026-09-21 |
+
+| [LSR3 Tracked](../Products/LSR3-Tracked/README.md) | STEP / assembly resources | Tracked vehicle firmware and programming guide |
 
 [ROS 2 library](https://github.com/LucSys-Robotics/technical-resources/blob/main/ros2/README.md) · [STM32 library](https://github.com/LucSys-Robotics/technical-resources/blob/main/firmware/README.md) · [Manuals](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/README.md)
 
