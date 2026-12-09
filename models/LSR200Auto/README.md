@@ -1,14 +1,28 @@
-# LSR200Auto Development Resources
+<a id="lsr200auto-development-resources"></a>
+
+# LSR200Auto | Technical Resources
 
 [All robot models](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/README.md) · [Development FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md) · [Technical documentation](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/README.md)
 
-## Product Information & Ordering
+<a id="product-information--ordering"></a>
+
+## Product Overview
 
 - [LSR200Auto ROS 2 Autoware Autonomous Driving Platform](https://shop.lucsysrobotics.com/products/lsr200auto-autonomous-driving-platform)
 
 Use the product page to choose the hardware package and ordering options. Match the source target and electrical revision to that configuration before building or connecting hardware.
 
-## STM32 Firmware Source
+## 01. Getting Started
+
+- [Development manual](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LucSys_LSR100_LSR180_LSR200_LSR280_LSR300_User_and_Development_Manual.pdf)
+- [Hardware and system overview](../../Hardware_and_System_Overview.md)
+- [Configuration and environment selection](../../manuals/Compatibility_Matrix.md)
+- [Application Quick Start](../../ros2/applications/Quick_Start.md) — shared reference workflow; confirm the selected package requirements.
+- [Direct downloads for LSR200Auto](../../Robot-Resources/LSR200Auto/README.md)
+
+<a id="stm32-firmware-source"></a>
+
+## 02. STM32 Firmware
 
 LSR200Auto uses the confirmed shared LSR200 source reference.
 
@@ -18,13 +32,23 @@ LSR200Auto uses the confirmed shared LSR200 source reference.
 
 This links the same source used by the LSR200 entry without copying it. Confirm the delivered controller, drive mode, motor/encoder setup and firmware build before flashing. Shared documentation does not independently verify automatic charging, docking-station integration, safety behavior or compatibility of every sales configuration.
 
-## ROS 2 Driver
+<a id="ros-2-driver"></a>
+
+## 03. ROS 2 Driver
 
 [Download the ROS 2 Humble driver ZIP](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/lucsys_ros2_humble_20260903.zip) · [Setup and interfaces](https://github.com/LucSys-Robotics/technical-resources/blob/main/ros2/chassis-drivers/humble-20260903/README.md)
 
 Includes the chassis driver, message definitions and serial dependency for Ubuntu 22.04 / ROS 2 Humble. Use the controller's matching serial protocol; chassis kinematics and encoder calibration are configured in STM32 firmware.
 
-## URDF & Mesh Downloads
+[Communication protocol](../../manuals/LucSys_ROS2_STM32_Communication_Guide.pdf) · [Control and feedback interfaces](../../Control_and_Feedback_Interfaces.md)
+
+## 04. ROS 2 Applications
+
+[Browse shared applications by function](../../ros2/applications/README.md) for mapping, localization/navigation, charging, following, paths/GNSS, multi-robot systems and perception/interaction. Each entry links source, dependencies and usage. These are reference development resources; a link from this page does not confirm LSR200Auto compatibility, factory installation or vehicle validation. Select a matching environment and hardware before integration.
+
+<a id="urdf--mesh-downloads"></a>
+
+## 05. URDF & Simulation
 
 | Configuration | Model source and build / preview instructions | Download |
 | --- | --- | --- |
@@ -35,9 +59,12 @@ Includes the chassis driver, message definitions and serial dependency for Ubunt
 
 These packages provide robot geometry and display launch files. Install the separate ROS 2 driver above for the chassis interface.
 
-## Manuals & Electrical Connections
+The linked display resources are for geometry and RViz preview; no Gazebo or Isaac Sim validation is established by this index.
 
-- [Development manual](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LucSys_LSR100_LSR180_LSR200_LSR280_LSR300_User_and_Development_Manual.pdf)
+<a id="manuals--electrical-connections"></a>
+
+## 06. Electrical & Wiring
+
 - [Electrical connection and revision references](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LSR180-LSR200-LSR280-LSR300/README.md)
 - [Controller schematics and selection](https://github.com/LucSys-Robotics/technical-resources/blob/main/electrical/controllers/README.md)
 - [ROS 2 / STM32 communication protocol](https://github.com/LucSys-Robotics/technical-resources/blob/main/manuals/LucSys_ROS2_STM32_Communication_Guide.pdf)
@@ -46,8 +73,16 @@ Use drawings for the actual controller and hardware revision. A controller schem
 
 [SHA256 checksums for all source and model ZIPs](https://github.com/LucSys-Robotics/technical-resources/releases/download/development-source-20261123/SHA256SUMS.txt). Public packages are directly downloadable; see the [FAQ](https://github.com/LucSys-Robotics/technical-resources/blob/main/FAQ.md) for source contents, setup and integration boundaries.
 
-## Shared deployment and development guidance
+<a id="shared-deployment-and-development-guidance"></a>
+
+## 08. FAQ & Troubleshooting
 
 [Compatibility matrix](../../manuals/Compatibility_Matrix.md) · [Compute deployment](../../manuals/compute/README.md) · [Application availability](../../ros2/applications/README.md) · [Troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Software use policy](../../SOFTWARE_USE_POLICY.md)
 
 These links reuse shared guidance; application compatibility and factory installation remain configuration-specific.
+
+[Technical FAQ](../../FAQ.md) · [Hardware and chassis troubleshooting](../../manuals/Hardware_Troubleshooting.md) · [Technical support](https://shop.lucsysrobotics.com/)
+
+For support, provide the model/configuration, controller and firmware revision, OS/ROS versions, symptom and redacted logs.
+
+Maintained by LucSys Robotics.

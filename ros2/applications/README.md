@@ -1,8 +1,102 @@
 # ROS 2 applications and development resources
 
-This collection includes **37 source packages**: the `auto_relocalization` plus **36 newly prepared application/support packages**. Each package retains its build metadata, interfaces and required lawful resources; external sensor SDKs, model weights and upstream frameworks are identified separately.
+This collection includes **37 source packages**: `auto_relocalization` and 36 other application/support packages. Each package retains its build metadata, interfaces and required lawful resources; external sensor SDKs, model weights and upstream frameworks are identified separately.
 
 Start with [Quick Start](Quick_Start.md), [compatibility matrix](../../manuals/Compatibility_Matrix.md), [software policy](../../SOFTWARE_USE_POLICY.md) and [validation/change summary](Preparation_Changes.md). Common resources are maintained once here; model pages link to this collection without implying universal compatibility.
+
+## Browse by Function
+
+All included packages are `SOURCE_AVAILABLE` and `DOCUMENTED`; no build/runtime/hardware verification or preinstallation is implied. Environment and hardware below are integration requirements from the package guides, not a robot compatibility matrix.
+
+### SLAM & Mapping
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [SLAM & Mapping guide](Mapping_Navigation.md) |
+| Related packages / source | [wheeltec_cartographer](packages/wheeltec_cartographer/) · [wheeltec_slam_toolbox](packages/wheeltec_slam_toolbox/) · [wheeltec_robot_rtab](packages/wheeltec_robot_rtab/) · [wheeltec_robot_rrt](packages/wheeltec_robot_rrt/) · [wheeltec_rrt_msg](packages/wheeltec_rrt_msg/) |
+| Required environment | Humble; matched Cartographer, SLAM Toolbox, RTAB-Map or exploration dependencies |
+| Hardware dependencies | Matching LiDAR or RGB-D camera, TF and odometry for the selected mapping path |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Localization & Navigation
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Localization & Navigation guide](Mapping_Navigation.md) |
+| Related packages / source | [wheeltec_nav2](packages/wheeltec_nav2/) · [auto_relocalization](packages/auto_relocalization/) · [nav2_custom_behaviors](packages/nav2_custom_behaviors/) · [nav2_waypoint_cycle](packages/nav2_waypoint_cycle/) |
+| Required environment | Humble; Nav2 and selected localization dependencies |
+| Hardware dependencies | Map, matched scan/TF/odometry and working chassis interface |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Automatic Charging
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Automatic Charging guide](Charging.md) |
+| Related packages / source | [auto_recharge_ros2](packages/auto_recharge_ros2/) |
+| Required environment | Humble; Nav2 and matching chassis/charging integration |
+| Hardware dependencies | Charger pose, infrared docking/charging feedback and matching lower controller/firmware; see guide limitations |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Target Following & Tracking
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Target Following & Tracking guide](Following.md) |
+| Related packages / source | [simple_follower_ros2](packages/simple_follower_ros2/) · [wheeltec_robot_kcf](packages/wheeltec_robot_kcf/) · [wheeltec_radar](packages/wheeltec_radar/) |
+| Required environment | Humble; tracker-specific ROS/OpenCV/radar dependencies |
+| Hardware dependencies | Matching LiDAR, camera or radar inputs; target tracking is not identity recognition |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Path Planning & GNSS
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Path Planning & GNSS guide](Paths_GNSS_Multi_Robot.md) |
+| Related packages / source | [wheeltec_path_follow](packages/wheeltec_path_follow/) · [road_network_planner](packages/road_network_planner/) · [nav2_gps_waypoint_follower](packages/nav2_gps_waypoint_follower/) · [wheeltec_gps_driver](packages/wheeltec_gps_driver/) · [wheeltec_dual_rtk_driver](packages/wheeltec_dual_rtk_driver/) · [autoware_wheeltec_interface](packages/autoware_wheeltec_interface/) |
+| Required environment | Humble; Nav2; GNSS/navsat or matching Autoware API where selected |
+| Hardware dependencies | Working navigation inputs; GNSS/RTK receiver and heading/frame setup for GNSS branches |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Multi-Robot Systems
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Multi-Robot Systems guide](Paths_GNSS_Multi_Robot.md) |
+| Related packages / source | [wheeltec_multi](packages/wheeltec_multi/) |
+| Required environment | Humble; matching network/TF setup |
+| Hardware dependencies | Multiple configured robots with compatible motion/feedback and network links |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### AI & Perception
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [AI & Perception guide](Perception_Interaction.md) |
+| Related packages / source | [ultralytics_ros2](packages/ultralytics_ros2/) · [wheeltec_bodyreader](packages/wheeltec_bodyreader/) · [wheeltec_bodymsg](packages/wheeltec_bodymsg/) · [bodyreader_msg](packages/bodyreader_msg/) · [wheeltec_jetracer](packages/wheeltec_jetracer/) · [wheeltec_jetracer_msg](packages/wheeltec_jetracer_msg/) |
+| Required environment | Humble/Orin examples; bodyreader requires X5 TROS; external runtimes and weights |
+| Hardware dependencies | Matching camera/perception stream; architecture-specific hardware and third-party SDKs where required |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Voice & LLM Integration
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Voice & LLM Integration guide](Perception_Interaction.md) |
+| Related packages / source | [largemodel](packages/largemodel/) · [interfaces](packages/interfaces/) · [ollama_ros_chat](packages/ollama_ros_chat/) · [ollama_ros_msgs](packages/ollama_ros_msgs/) · [wheeltec_mic_msg](packages/wheeltec_mic_msg/) |
+| Required environment | Humble; configured external model/service runtime; microphone definitions are not a bundled voice SDK |
+| Hardware dependencies | Audio hardware only for audio paths; external credentials/models/SDKs supplied separately |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
+
+### Developer Tools
+
+| Function resources | Details |
+|---|---|
+| Documentation / usage | [Developer Tools guide](Developer_Tools.md) |
+| Related packages / source | [wheeltec_rviz2](packages/wheeltec_rviz2/) · [wheeltec_joy](packages/wheeltec_joy/) · [wheeltec_robot_keyboard](packages/wheeltec_robot_keyboard/) · [turn_on_wheeltec_robot](packages/turn_on_wheeltec_robot/) · [double_lidar_fusion](packages/double_lidar_fusion/) · [wheeltec_ultrasonic](packages/wheeltec_ultrasonic/) |
+| Required environment | Humble; matching chassis, RViz and sensor dependencies |
+| Hardware dependencies | Selected input devices/sensors and calibrated TF; bridge package reuses existing driver |
+| Validation status | `SOURCE_AVAILABLE`, `DOCUMENTED` |
 
 ## Source catalog
 
@@ -61,4 +155,4 @@ The upstream SLAM/Nav2/Autoware stacks are not duplicated here. Use matched offi
 
 ## Download and layout
 
-Use the repository source checkout or GitHub's repository ZIP . Application packages are under `ros2/applications/packages/`; each appears once. Application source is maintained once in this directory. Existing firmware, chassis-driver, model and manual download entries remain unchanged. Build only selected packages plus their dependencies, not every platform example together.
+[Clone the repository](https://github.com/LucSys-Robotics/technical-resources) or [download its source ZIP](https://github.com/LucSys-Robotics/technical-resources/archive/refs/heads/main.zip), then follow [Quick Start workspace integration](Quick_Start.md). Application packages are under `ros2/applications/packages/`; each appears once. Application source is maintained once in this directory. Existing firmware, chassis-driver, model and manual download entries remain unchanged. Build only selected packages plus their dependencies, not every platform example together.
