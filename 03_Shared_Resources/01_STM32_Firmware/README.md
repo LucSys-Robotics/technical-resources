@@ -1,8 +1,5 @@
-# STM32 Firmware — Resource Links
+# Previous navigation entry
 
-- [Firmware source and versions](../../firmware/README.md)
-- [Firmware selection and matching](../../manuals/Firmware_Selection.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-Use the linked documentation for the exact product, hardware revision and software version. Shared access does not imply interchangeable configurations.
-
-[All shared resources](../README.md) · [Resource center](../../README.md)
+<a id="stm32-firmware--resource-links"></a>

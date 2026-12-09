@@ -1,0 +1,5 @@
+
+tongyi_base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"  # Alibaba Cloud example.
+tongyi_app_id : ""
+tongyi_api_key: ""
+multimodel : "qwen3-vl-plus"

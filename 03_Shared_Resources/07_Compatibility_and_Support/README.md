@@ -1,10 +1,5 @@
-# Compatibility and Support — Resource Links
+# Previous navigation entry
 
-- [Compatibility matrix](../../manuals/Compatibility_Matrix.md)
-- [Technical FAQ](../../FAQ.md)
-- [Hardware and chassis troubleshooting](../../manuals/Hardware_Troubleshooting.md)
-- [Software usage and licensing](../../SOFTWARE_USE_POLICY.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-Use the linked documentation for the exact product, hardware revision and software version. Shared access does not imply interchangeable configurations.
-
-[All shared resources](../README.md) · [Resource center](../../README.md)
+<a id="compatibility-and-support--resource-links"></a>

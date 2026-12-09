@@ -1,7 +1,7 @@
-# LSR200 — URDF & Mesh Downloads
+# Legacy download location
 
-**[Open the LSR200 main technical resource page](../../../models/LSR200/README.md)** for instructions and applicability. [All LSR200 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR200/README.md)**
 
-- [LSR200_URDF_Mesh.zip](LSR200_URDF_Mesh.zip)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr200--urdf--mesh-downloads"></a>

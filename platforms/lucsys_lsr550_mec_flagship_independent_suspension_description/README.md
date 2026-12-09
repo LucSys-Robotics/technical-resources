@@ -1,23 +1,7 @@
 # LucSys Robotics — LSR550-MEC-Flagship Independent Suspension
 
-**[Complete LSR550 Development Resources & Ordering](https://github.com/LucSys-Robotics/technical-resources/blob/main/models/LSR550/README.md)** — STM32 source, ROS 2 driver, manuals, electrical references and product options.
+**[Open the maintained document](../../03_Shared_Resources/URDF_and_Mesh/lucsys_lsr550_mec_flagship_independent_suspension_description/README.md)**
 
-ROS 2 Humble robot description.
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-Extract this package into your ROS 2 workspace `src` directory, then run from the workspace root:
-
-```bash
-source /opt/ros/humble/setup.bash
-rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select lucsys_lsr550_mec_flagship_independent_suspension_description
-source install/setup.bash
-ros2 launch lucsys_lsr550_mec_flagship_independent_suspension_description display.launch.py
-```
-
-Select a configuration with `model:=<configuration>`. Use `gui:=false` for the non-interactive joint-state publisher, `rviz:=false` to disable RViz, and `use_sim_time:=true` only when a simulation clock is available.
-
-| Configuration | Product |
-| --- | --- |
-| `lsr550_mec_flagship_independent_suspension` | LSR550-MEC-Flagship Independent Suspension |
-
-The display launch publishes preview joint states. It does not start hardware drivers, motion control, navigation, MoveIt, or a physics simulator. Distribution authorization is described in LICENSE. Third-party attribution is retained in NOTICE.
+<a id="lucsys-robotics--lsr550-mec-flagship-independent-suspension"></a>

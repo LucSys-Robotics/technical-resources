@@ -1,15 +1,13 @@
 # Shared Development Resources
 
-Open the existing maintained libraries below. These folders are navigation only; source, downloads, technical details and compatibility information remain at their original locations.
-
-| Category | Navigation |
+| Library | Source and documentation |
 |---|---|
-| STM32 Firmware | [Open resources](01_STM32_Firmware/README.md) |
-| ROS 2 Drivers | [Open resources](02_ROS2_Drivers/README.md) |
-| URDF and Mesh | [Open resources](03_URDF_and_Mesh/README.md) |
-| Electrical and Wiring | [Open resources](04_Electrical_and_Wiring/README.md) |
-| CAD and Mechanical | [Open resources](05_CAD_and_Mechanical/README.md) |
-| Technical Manuals | [Open resources](06_Technical_Manuals/README.md) |
-| Compatibility and Support | [Open resources](07_Compatibility_and_Support/README.md) |
+| STM32 firmware | [Projects, versions and build instructions](STM32_Firmware/README.md) |
+| ROS 2 drivers | [Chassis driver source and setup](ROS2_Drivers/README.md) |
+| URDF and mesh | [Robot models and RViz preview](URDF_and_Mesh/README.md) |
+| Electrical | [Controller schematics](Electrical/controllers/README.md) |
+| CAD | [Controller models](CAD/controllers/README.md) |
+| Manuals | [Development manuals](Manuals/README.md) |
+| Compatibility and support | [Compatibility](Compatibility_and_Support/Compatibility_Matrix.md) · [Troubleshooting](Compatibility_and_Support/Hardware_Troubleshooting.md) · [FAQ](Compatibility_and_Support/FAQ.md) |
 
-[Product guides](../01_Products/README.md) · [Applications](../02_Applications/README.md) · [Resource center](../README.md)
+Product-specific wiring, manuals and mechanical files are linked from the [product guides](../01_Products/README.md). Use the exact hardware and software version; shared access is not a compatibility guarantee.

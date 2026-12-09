@@ -1,8 +1,7 @@
-# LSR200Auto — Technical Manuals Downloads
+# Legacy download location
 
-**[Open the LSR200Auto main technical resource page](../../../models/LSR200Auto/README.md)** for instructions and applicability. [All LSR200Auto downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR200Auto/README.md)**
 
-- [LucSys_LSR100_LSR180_LSR200_LSR280_LSR300_User_and_Development_Manual.pdf](LucSys_LSR100_LSR180_LSR200_LSR280_LSR300_User_and_Development_Manual.pdf)
-- [LucSys_ROS2_STM32_Communication_Guide.pdf](LucSys_ROS2_STM32_Communication_Guide.pdf)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr200auto--technical-manuals-downloads"></a>

@@ -1,0 +1,147 @@
+### ekf config file ###
+nav_ekf_filter_node:
+    ros__parameters:
+        # -------------------------------
+        # General filter configuration.
+        # -------------------------------
+        frequency: 10.0  # EKF pose-output frequency; 20 means twenty estimates per second. Account for /odom and /imu_data_raw input rates.
+        sensor_timeout: 1.5  # After this sensor timeout, the EKF predicts without correcting from that sensor, avoiding a stalled filter.
+
+        two_d_mode: true
+        # Whether the robot operates in a plane; true zeros the measurement's three-dimensional pose components as described below.
+        # Planar motion: ignore vertical Z motion and roll/pitch tilt.
+        # Ignore Z, roll, pitch and their derivatives; use X, Y and yaw.
+
+        transform_time_offset: 0.0  # Time offset for output TF, potentially a few milliseconds into the future.
+        transform_timeout: 0.1  # TF lookup timeout; zero requests the currently available transform immediately.
+                            # For example, wait at most 0.1 seconds (100 ms) for odom-to-base_link TF, then skip that update if unavailable.
+                            # An excessive timeout can delay processing.
+        print_diagnostics: false   # Whether to print diagnostics to the terminal.
+        debug: false               # Enable debug mode to write filter diagnostics to a file.
+        debug_out_file: /home/wheeltec/debug/file.txt # Debug output file path; effective only when debug is true.
+
+        publish_tf: true  # Whether to publish the odom-to-base_link transform.
+        publish_acceleration: false  # Whether to publish linear acceleration on /accel/filtered; usually unnecessary in the source setup.
+
+        # -------------------------------
+        # Coordinate-frame settings.
+        # -------------------------------
+        # Coordinate-frame definitions.
+        map_frame: map                     # Global fixed map frame: may jump but does not continuously drift.
+        odom_frame: odom_combined          # Odometry frame: continuous, locally accurate, with possible long-term drift.
+        base_link_frame: base_footprint    # Robot body frame, moving with the robot.
+        world_frame: odom_combined         # EKF world frame; for odometry/IMU-only fusion, use the odometry frame ID.
+        # -------------------------------
+        # Sensor input: encoder odometry.
+        # -------------------------------
+
+        odom0: odom  # Odometry topic name.
+
+        # Select which variables from /odom to fuse.
+        odom0_config: [false, false, false,
+                       false, false, false,
+                       true,  true,  false,
+                       false, false, true,
+                       false, false, false]
+                  # Position: [x_pos, y_pos, z_pos,
+                  # Orientation: roll, pitch, yaw,
+                  # Linear velocity: x_vel, y_vel, z_vel,
+                  # Angular velocity: roll_vel, pitch_vel, yaw_vel,
+                  # Acceleration: x_accel, y_accel, z_accel]
+
+                  # About y_vel:
+                  # For a robot without lateral motion, fusing y_vel=0 may improve stability if its covariance is not extremely large.
+                  # About z_vel:
+                  # With two_d_mode=true, z_vel is forced to zero and need not be selected.
+        odom0_queue_size: 5        # Queue length for incoming odometry messages.
+        odom0_nodelay: false       # Network latency option: tcpNoDelay disables TCP's Nagle algorithm.
+        odom0_differential: true  # True converts absolute pose measurements to velocities for differential fusion.
+
+        odom0_relative: false  # Whether to express odometry measurements relative to the first measurement.
+        # -------------------------------
+        # Sensor input: IMU.
+        # -------------------------------
+        imu0:  /imu/data_filtered  #  /imu/data_raw
+        imu0_config: [false, false, false,
+                      false, false, true,
+                      false, false, false,
+                      false, false, true,
+                      false, false, false]
+                    # Position: [x_pos, y_pos, z_pos,
+                    # Orientation: roll, pitch, yaw,
+                    # Linear velocity: x_vel, y_vel, z_vel,
+                    # Angular velocity: roll_vel, pitch_vel, yaw_vel,
+                    # Acceleration: x_accel, y_accel, z_accel]
+
+                    # The source questions whether to fuse Y acceleration because it does not change instantaneously; evaluate the actual sensor configuration.
+                    # The source recommends false for noisy Y acceleration on a robot without lateral acceleration, to avoid drift; this is not a universal setting.
+
+        imu0_nodelay: false      # Network latency option.
+        imu0_differential: false  # Differential mode: true converts the sensor's pose measurements into velocities rather than fusing pose directly.
+                                 # Use differences between successive measurements to fuse the change rate rather than absolute pose.
+        imu0_relative: true     # The IMU measurement itself represents relative change in this setup.
+        imu0_queue_size: 5       # IMU message queue length; higher-rate data may require a larger queue.
+
+        # Mahalanobis-distance thresholds reject outliers to avoid corrupting the filter.
+        # Reject a measurement when its deviation from the current estimate exceeds the threshold.
+        imu0_pose_rejection_threshold: 20.0   # Reject orientation outliers, such as roll/pitch/yaw jumps.
+        imu0_twist_rejection_threshold: 1.542 # Reject angular-velocity outliers, such as yaw_vel jumps.
+        imu0_linear_acceleration_rejection_threshold: 10.0 # Reject acceleration outliers.
+
+        imu0_remove_gravitational_acceleration: true  # Whether to remove gravity from IMU acceleration; true enables gravity removal.
+
+        # -------------------------------
+        # Optional control input: cmd_vel.
+        # -------------------------------
+        # If IMU acceleration is already fused, control input may duplicate it.
+        use_control: false      # Keep false when already fusing IMU acceleration; true uses /cmd_vel to predict acceleration from linear/angular velocity.
+                                # When false, the following control settings are unused: stamped_control, control_timeout, control_config, acceleration_limits, deceleration_limits,
+                                #acceleration_gains，deceleration_gains]
+
+        stamped_control: false  # Control message type: false uses /cmd_vel; true uses /cmd_vel_stamped.
+        control_timeout: 0.2    # Stop using stale control input after the timeout; here 0.2 seconds without a new command.
+        control_config: [true, false, false, false, false, true]  # Control input dimensions: vx, vy, vz, vroll, vpitch, vyaw.
+                                                                  # The robot controls forward velocity vx and yaw rate in this setup.
+        acceleration_limits: [1.3, 0.0, 0.0, 0.0, 0.0, 3.4]  # Maximum acceleration per direction.
+        deceleration_limits: [1.3, 0.0, 0.0, 0.0, 0.0, 4.5]  # Maximum deceleration per direction.
+        acceleration_gains: [0.8, 0.0, 0.0, 0.0, 0.0, 0.9]   # Acceleration smoothing gains.
+                                                             # Eighty percent for vx, ninety percent for yaw.
+        deceleration_gains: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0]   # Deceleration smoothing gains.
+
+        # -------------------------------
+        # State process noise; configuration-specific tuning.
+        # -------------------------------
+        process_noise_covariance: [0.05, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.05, 0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.06, 0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.03, 0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.03, 0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.06, 0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.025, 0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.025, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.04, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.01, 0.0,    0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.01, 0.0,    0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.02, 0.0,    0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.01, 0.0,    0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.01, 0.0,
+                                   0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.015]
+
+        # -------------------------------
+        # Output-state covariance settings.
+        # -------------------------------
+        initial_estimate_covariance: [1e-9, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    1e-9, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    1e-9, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    1e-9, 0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    1e-9, 0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    1e-9, 0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    1e-9, 0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    1e-9, 0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    1e-9, 0.0,     0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    1e-9,  0.0,     0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     1e-9,  0.0,     0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     1e-9,  0.0,    0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     1e-9, 0.0,    0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    1e-9, 0.0,
+                                      0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,    0.0,     0.0,     0.0,     0.0,    0.0,    1e-9]

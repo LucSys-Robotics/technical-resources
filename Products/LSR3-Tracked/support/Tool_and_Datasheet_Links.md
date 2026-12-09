@@ -1,12 +1,7 @@
 # Development tools and datasheets
 
-We recommend obtaining current tools and manufacturer documentation from their official sites. We do not distribute legacy executable installers in this repository.
+**[Open the maintained document](../../../01_Products/LSR3-Tracked/support/Tool_and_Datasheet_Links.md)**
 
-- STMicroelectronics: https://www.st.com/ — STM32F103 device datasheet, RM0008 reference manual, STM32CubeProgrammer and ST-LINK drivers.
-- Arm Keil: https://www.keil.com/ — MDK and device packs.
-- SEGGER: https://www.segger.com/ — J-Link software and documentation.
-- WCH: https://www.wch-ic.com/ — CH340 USB-to-UART drivers.
-- Allegro MicroSystems: https://www.allegromicro.com/ — A4950 motor driver datasheet.
-- Texas Instruments: https://www.ti.com/ — LM2596 regulator datasheet.
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-Verify the exact part number and hardware revision before selecting a document or installing a driver.
+<a id="development-tools-and-datasheets"></a>

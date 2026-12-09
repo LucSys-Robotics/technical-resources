@@ -1,7 +1,5 @@
-# URDF and Mesh — Resource Links
+# Previous navigation entry
 
-- [Robot descriptions, downloads and RViz preview](../../platforms/README.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-Use the linked documentation for the exact product, hardware revision and software version. Shared access does not imply interchangeable configurations.
-
-[All shared resources](../README.md) · [Resource center](../../README.md)
+<a id="urdf-and-mesh--resource-links"></a>

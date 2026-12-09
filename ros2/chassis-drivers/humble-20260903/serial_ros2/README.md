@@ -1,19 +1,8 @@
 # Serial Communication Library
-just for linux ros2
 
+**[Open the maintained document](../../../../03_Shared_Resources/ROS2_Drivers/chassis-drivers/humble-20260903/serial_ros2/README.md)**
 
-clone from http://wjwwood.github.com/serial/
+This historical URL is retained during the storefront link transition. The link does not automatically redirect. Source files and downloads at old paths remain available until the transition is confirmed.
 
-API Documentation: http://wjwwood.github.com/serial/doc/1.1.0/index.html
-
-
-
-### Install
-
-Get the code to your ros2_workspace/src:
-
-    git clone https://github.com/jinmenglei/serial_ros2
-Build:
-
-    ament build
-
+<a id="install"></a>
+<a id="serial-communication-library"></a>

@@ -8,7 +8,7 @@ No new blanket license is assigned by this documentation release. Confirm the ap
 
 ## Application preparation and access policy (2026-12-08)
 
-The [application collection](ros2/applications/README.md) provides 37 source packages. The [auto_relocalization](ros2/applications/packages/auto_relocalization/README.md) package retains its original Apache-2.0 LICENSE and attribution; see its NOTICE for modifications. Excluded SDKs and model weights are not distributed. The [LucSys software use policy](SOFTWARE_USE_POLICY.md) applies only to rights LucSys can grant and does not override third-party terms or existing model redistribution requirements.
+The [application collection](02_Applications/README.md) provides 37 source packages. The [auto_relocalization](02_Applications/Packages/auto_relocalization/README.md) package retains its original Apache-2.0 LICENSE and attribution; see its NOTICE for modifications. Excluded SDKs and model weights are not distributed. The [LucSys software use policy](SOFTWARE_USE_POLICY.md) applies only to rights LucSys can grant and does not override third-party terms or existing model redistribution requirements.
 
 ## Application collection
 

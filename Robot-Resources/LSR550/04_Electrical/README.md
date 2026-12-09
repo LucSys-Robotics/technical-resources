@@ -1,11 +1,7 @@
-# LSR550 — Electrical & Wiring Downloads
+# Legacy download location
 
-**[Open the LSR550 main technical resource page](../../../models/LSR550/README.md)** for instructions and applicability. [All LSR550 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR550/README.md)**
 
-- [C50C_V4_0_Schematic_Reference.pdf](C50C_V4_0_Schematic_Reference.pdf)
-- [C50C_V4_1_V4_2_Schematic_Reference.pdf](C50C_V4_1_V4_2_Schematic_Reference.pdf)
-- [C50C_V4_3_Schematic_Reference.pdf](C50C_V4_3_Schematic_Reference.pdf)
-- [LSR550_2WD_Electrical_Wiring_Diagram_EN.pdf](LSR550_2WD_Electrical_Wiring_Diagram_EN.pdf)
-- [LSR550_4WD_Electrical_Wiring_Diagram_EN.pdf](LSR550_4WD_Electrical_Wiring_Diagram_EN.pdf)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr550--electrical--wiring-downloads"></a>

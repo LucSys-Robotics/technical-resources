@@ -1,7 +1,7 @@
-# LSR550 — ROS 2 Driver Downloads
+# Legacy download location
 
-**[Open the LSR550 main technical resource page](../../../models/LSR550/README.md)** for instructions and applicability. [All LSR550 downloads](../README.md).
+**[Open the maintained product guide and downloads](../../../01_Products/LSR550/README.md)**
 
-- [ROS2_Humble_Chassis_Driver_20260903.zip](ROS2_Humble_Chassis_Driver_20260903.zip)
+Existing files remain available during storefront migration. This link does not automatically redirect.
 
-Match the exact controller, hardware revision and firmware target. File dates are version labels, not a guarantee of compatibility or the latest available source.
+<a id="lsr550--ros-2-driver-downloads"></a>

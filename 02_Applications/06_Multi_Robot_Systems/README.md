@@ -1,13 +1,6 @@
-# Multi-Robot Systems — Resource Links
+# Previous navigation entry
 
-- **[Function overview, required environment, hardware dependencies and validation status](../../ros2/applications/README.md#multi-robot-systems)**
-- [Multi-Robot Systems guide](../../ros2/applications/Paths_GNSS_Multi_Robot.md)
-- [Installation and workspace integration](../../ros2/applications/Quick_Start.md)
+[Open the maintained resource center](../README.md). This old URL remains available during link migration; it does not redirect automatically.
 
-## Source and Package Instructions
-
-- [wheeltec_multi](../../ros2/applications/packages/wheeltec_multi/README.md)
-
-Consult the linked function entry and each package README for the maintained environment and dependency requirements before integration. These reference links do not establish compatibility, preinstallation or validation for a particular robot.
-
-[All applications](../README.md) · [Resource center](../../README.md)
+<a id="multi-robot-systems--resource-links"></a>
+<a id="source-and-package-instructions"></a>
