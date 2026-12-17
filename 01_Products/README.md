@@ -34,3 +34,7 @@ Use each model entry for its existing downloads. Shared guidance is not a new co
 ## Component CAD
 
 [LSR550 shock absorber reference STEP and fitment limitations](LSR550/CAD/Mechanical_Components/README.md).
+
+## Inverted pendulum platforms
+
+[LSIP570 / LSIP870 development resources](LSIP570_LSIP870/README.md) — single-stage linear and rotary STM32 projects, manuals and simulations; model-specific resource availability is listed in the product guide.
