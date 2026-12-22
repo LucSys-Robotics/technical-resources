@@ -9,9 +9,9 @@ setup(
     data_files=[('share/ament_index/resource_index/packages', ['resource/auto_recharge_ros2']), ('share/auto_recharge_ros2', ['Charger_Position.json', 'NOTICE.md', 'README.md', 'package.xml', 'robot_info.yaml'])],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='wheeltec',
-    maintainer_email='wheeltec@todo.todo',
-    description='TODO: Package description',
+    maintainer='LucSys Robotics',
+    maintainer_email='info@lucsysrobotics.com',
+    description='ROS 2 automatic charging integration',
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={

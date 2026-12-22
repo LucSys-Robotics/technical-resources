@@ -20,6 +20,7 @@ Find your robot first, then select the matching firmware, drivers, models and de
 | LSV550 | [LSV550 technical resources](01_Products/LSV550/README.md) |
 | LSR3 Tracked | [LSR3 Tracked technical resources](01_Products/LSR3-Tracked/README.md) |
 | LSIP570 / LSIP870 | [Inverted pendulum technical resources](01_Products/LSIP570_LSIP870/README.md) |
+| LSEC130 | [Automatic charging system](01_Products/LSEC130/README.md) |
 
 ## Browse by Function
 

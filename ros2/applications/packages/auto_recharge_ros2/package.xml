@@ -3,8 +3,8 @@
 <package format="3">
   <name>auto_recharge_ros2</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="wheeltec@todo.todo">wheeltec</maintainer>
+  <description>ROS 2 automatic charging integration</description>
+  <maintainer email="info@lucsysrobotics.com">LucSys Robotics</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>

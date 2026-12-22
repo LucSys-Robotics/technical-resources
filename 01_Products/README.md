@@ -38,3 +38,7 @@ Use each model entry for its existing downloads. Shared guidance is not a new co
 ## Inverted pendulum platforms
 
 [LSIP570 / LSIP870 development resources](LSIP570_LSIP870/README.md) — single-stage linear and rotary STM32 projects, manuals and simulations; model-specific resource availability is listed in the product guide.
+
+## Automatic charging module
+
+[LSEC130 automatic charging system](LSEC130/README.md): S21C and S23C V2.0 documentation, ROS integration and S21C firmware. See its configuration and validation limits.
