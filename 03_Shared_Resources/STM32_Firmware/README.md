@@ -22,3 +22,7 @@ The controller projects and LSR550A references select ARM Compiler 5.06 update 7
 Third-party ST, ARM and FreeRTOS copyright/license text remains in place. LucSys Robotics prepares and maintains this distribution. No blanket new open-source license is applied.
 
 [ROS 2 driver / Quick Start](https://github.com/LucSys-Robotics/technical-resources/blob/main/03_Shared_Resources/ROS2_Drivers/README.md) · [Electrical revisions](https://github.com/LucSys-Robotics/technical-resources/blob/main/03_Shared_Resources/Electrical/controllers/README.md)
+
+## S21C charging-station controller
+
+[Open the S21C project](controllers/S21C/20230807/README.md) and [LSEC130 board-selection guide](../../01_Products/LSEC130/05_STM32/README.md). This is a station controller, separate from onboard and chassis firmware.

@@ -62,3 +62,7 @@ Sample maps, calibration, frames, gains, battery thresholds and sensor values ar
 ## Maintenance and usage
 
 Maintained by LucSys Robotics. See [NOTICE.md](NOTICE.md), the [Software Usage policy](../../../SOFTWARE_USE_POLICY.md) and [technical changes](../../Guides/Preparation_Changes.md). Original third-party licenses and attribution remain applicable. Source availability does not establish hardware compatibility, safety or preinstallation.
+
+## LSEC130 setup
+
+See [portable configuration and current commands](../../../01_Products/LSEC130/04_ROS2/README.md). Terminal messages are translated to English; runtime control logic and interface strings are retained. Existing path defaults remain available for compatibility; use the documented environment overrides for new installations.

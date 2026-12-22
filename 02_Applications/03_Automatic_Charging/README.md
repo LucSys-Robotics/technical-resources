@@ -4,3 +4,5 @@
 
 <a id="automatic-charging--resource-links"></a>
 <a id="source-and-package-instructions"></a>
+
+[LSEC130 module documentation and downloads](../../01_Products/LSEC130/README.md).

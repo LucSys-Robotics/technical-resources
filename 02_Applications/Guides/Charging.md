@@ -39,3 +39,7 @@ The low-voltage branch counts more than five low readings while not charging, ca
 The `q` path may skip map navigation after at least three IR indications. After a successful map goal, an IR indication enables docking; otherwise the source initiates a rotation search and stops after its configured search condition. Near-field control is handed off through controller-specific flags and firmware feedback. Inspect `auto_recharger.py` callbacks and `Pub_Recharger_Flag`; no generic docking algorithm or universal charger protocol is supplied.
 
 The public base driver leaves the `/set_charge` service server commented out. The application client remains present, so the `t`/`y` service test path is not available from that driver as-is. The server remains disabled in this reference implementation. Feedback-loss, map-change, failed-navigation, IR-loss, contact/current and stop behavior still require matched-hardware validation.
+
+## LSEC130 module resources
+
+See the [LSEC130 documentation and integration guide](../../01_Products/LSEC130/README.md) for current board drawings, separate ROS 1/ROS 2 commands and S21C firmware. This resource link does not extend the chassis compatibility matrix.

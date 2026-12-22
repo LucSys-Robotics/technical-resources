@@ -1,0 +1,15 @@
+<launch>
+	<arg name="output"  default="screen"/>
+
+	<!-- Linear offset between the navigation goal and station pose, in metres. -->
+	<arg name="diff_point"     default="1.2"/>
+	<!-- Heading offset between the navigation goal and station pose, in degrees. -->
+	<arg name="diff_angle"     default="-15"/>
+
+	<!-- Start automatic charging.-->
+	<node name="auto_recharger" pkg="auto_recharge_ros" type="auto_recharger.py" output="$(arg output)" >
+		<param name="diff_point" value="$(arg diff_point)"/>
+		<param name="diff_angle" value="$(arg diff_angle)"/>
+	</node>
+
+</launch>

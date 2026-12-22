@@ -158,3 +158,7 @@ The upstream SLAM/Nav2/Autoware stacks are not duplicated here. Use matched offi
 ## Download and layout
 
 [Clone the repository](https://github.com/LucSys-Robotics/technical-resources) or [download its source ZIP](https://github.com/LucSys-Robotics/technical-resources/archive/refs/heads/main.zip), then follow [Quick Start workspace integration](Guides/Quick_Start.md). Application packages are under `02_Applications/Packages/`; each appears once. Application source is maintained once in this directory. Existing firmware, chassis-driver, model and manual download entries remain unchanged. Build only selected packages plus their dependencies, not every platform example together.
+
+## LSEC130 board and firmware documentation
+
+[LSEC130 automatic charging system](../01_Products/LSEC130/README.md) provides board-specific documentation, ROS 1 source and links to the existing ROS 2 implementation. No additional chassis compatibility is inferred.
