@@ -23,11 +23,7 @@ The S21C station emits the infrared pattern. The onboard controller receives inf
 
 ## Compatible Robot Platforms
 
-Product-level charging functionality is documented for LSR550 4WD Premium Oscillating Axle Suspension / PRO / Jetson Orin Nano Super 8GB with the optional LSEC130 kit and matched integration, alongside the previously documented LSR550 2WD Standard + Orin Nano Super automatic-charging configuration. See the [shared charging FAQ and prerequisites](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-automatic-charging). This does not qualify other LSR550 variants, LSR550A or LSR200Auto.
-
-Charging functions present in source do not establish that a particular delivered robot has matching hardware, firmware, battery thresholds or wiring. The product-function statement is not a new build, runtime, hardware or safety-test result for the published source. There is no universal chassis-driver replacement in this kit.
-
-See the [LSEC130 dry-environment requirements](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsec130-dry-environment) and [charging details still requiring evidence](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-charging-unconfirmed).
+No complete LSR550, LSR550A or LSR200Auto configuration is newly qualified for LSEC130 by this publication. Their existing chassis resources remain the starting point. Charging functions present in source do not establish that a particular delivered robot has matching hardware, firmware, battery thresholds or wiring. There is no universal chassis-driver replacement in this kit.
 
 Existing users retain their working chassis and navigation workspace. Standalone-kit users need a matched chassis driver, charging feedback and firmware integration before running docking commands.
 
