@@ -50,7 +50,7 @@ Disconnect the charger and battery before assembly. Match labelled polarity and 
 
 See [ROS 1 setup](03_ROS1/README.md). The package is `auto_recharge_ros`; the node is `auto_recharger`, launched by `auto_recharger_node.launch`. It requires the matched chassis `/set_charge` service with type `turtlesim/Spawn` in addition to the feedback topics. The ROS 2 chassis driver is not a ROS 1 substitute.
 
-The source contains a pre-existing service-retry defect: `set_charge_mode` increments `call_time` but tests `max_callcount > 10`. With the default limit, a repeatedly failing service can keep the call in its retry loop. Treat this as development source pending failure-path correction and validation, not a validated unattended docking implementation.
+The 2026-12-23 ROS 1 fix limits failed `/set_charge` attempts to `max_callcount` (10 total attempts by default), stops retrying on success or ROS shutdown, and makes the lowercase `p` key reapply the current charging mode. The service interface is unchanged. See the [fix and regression-test notes](03_ROS1/Service_Retry_Fix.md). Mocked host tests pass; ROS runtime and unattended docking are not hardware-validated.
 
 ## ROS 2 Installation
 
@@ -100,7 +100,7 @@ Open the [S21C Keil project](../../03_Shared_Resources/STM32_Firmware/controller
 |---|---|
 | File-not-found at startup | Initialize a writable pose file and select its path; for ROS 2 also select the YAML file. |
 | No station marker | ROS 1 uses `/path_point`; ROS 2 uses `/goal_marker`. Check the `map` frame and pose update topic. |
-| ROS 1 cannot set charging mode | Check the `/set_charge` service type and the documented retry defect. |
+| ROS 1 cannot set charging mode | Check `/set_charge` availability, its `turtlesim/Spawn` type and chassis communication. Failed calls now stop at the configured attempt limit. |
 | ROS 2 waits at startup | Confirm Nav2 is active and the workspace/sensor configuration is complete. |
 | Charging current stays at zero | Check the actual CAN wiring, onboard power and matched firmware. |
 | Station approach is incorrect | Recheck localization, calibration, offsets, receiver direction and clearance. |
