@@ -199,7 +199,8 @@ class AutoRecharger():
 
 		state = None  # Service result.
 		call_time = 0 # Count service-call retries.
-		while True:
+		# max_callcount limits total service attempts, including the first call.
+		while call_time < max_callcount and not rospy.is_shutdown():
 			try:
 				response = self.set_charge(x=value)
 				state = response.name
@@ -212,7 +213,7 @@ class AutoRecharger():
 			else:
 			 # Count the failed attempt.
 				call_time = call_time + 1
-				if max_callcount>10:
+				if call_time >= max_callcount:
 					print_and_fixRetract(RED+'Repeated chassis communication failure. Check the chassis controller before starting charging.'+RESET)
 					break
 			time.sleep(0.1)
@@ -515,7 +516,8 @@ class AutoRecharger():
 			print_and_fixRetract('Stopping docking or charging.')
 
 		elif key=='p':
-			self.set_charge_mode()
+			# Reapply the current mode; do not select a new docking mode.
+			self.set_charge_mode(self.chargeflag)
 
   # Start return navigation when voltage is low.
 		if self.robot['Charging']==0:

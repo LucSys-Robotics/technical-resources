@@ -52,8 +52,16 @@ Set `diff_point` and `diff_angle` in the charging launch configuration. Keep the
 
 ## Validation Boundary
 
-These are source-checked commands, not a successful build or robot test. The service retry loop has a pre-existing failure-path defect described in the [product README](../README.md#ros-1-installation). A complete matched ROS 1 chassis driver and tested failure handling are prerequisites for operation. The independent ROS 1 and ROS 2 packages are both retained.
+These are source-checked commands, not a successful build or robot test. The retry counter and lowercase `p` call are corrected in the [2026-12-23 fix](Service_Retry_Fix.md); 12 mocked controller regression tests pass. A complete matched ROS 1 chassis driver and tested failure handling are prerequisites for operation. The independent ROS 1 and ROS 2 packages are both retained.
 
 ## Version selection
 
-The charging script in the Noetic JP515 2025-12-26 workspace is byte-identical to this input implementation, and its chassis driver advertises `/set_charge`. A separate 2026 Melodic implementation changes `robot_recharge_flag` from `Int8` to `UInt8`, removes the service path and changes voltage filtering and departure timing. It is not a drop-in update for this Noetic interface and is not installed over it.
+The charging script in the Noetic JP515 2025-12-26 workspace is byte-identical to the original input implementation, before the documented LucSys cleanup and 2026-12-23 retry/p-key fix, and its chassis driver advertises `/set_charge`. A separate 2026 Melodic implementation changes `robot_recharge_flag` from `Int8` to `UInt8`, removes the service path and changes voltage filtering and departure timing. It is not a drop-in update for this Noetic interface and is not installed over it.
+
+## Service Attempts and Diagnostic Key
+
+`set_charge_mode(value, max_callcount=10)` keeps its existing signature and `None` return behavior. `max_callcount` is an integer total-attempt limit, including the first call; zero or negative values make no service calls. The service-discovery wait remains 2 seconds. Failed responses and `rospy.ServiceException` consume one attempt; retries are spaced by 0.1 seconds, with no sleep after success or the final failure. ROS shutdown prevents further attempts.
+
+Lowercase `p` re-sends the current `chargeflag` through `/set_charge`; it does not choose a new mode. Existing values 0, 1 and 2 are passed unchanged in request field `x`. Re-sending an active mode may cause the chassis to act on that mode; `p` is not a stop key. The normal low-voltage and periodic processing still runs in the same keyboard iteration.
+
+The attempt limit is not a wall-clock timeout: an individual synchronous ROS service call can still block. Exhausting retries logs the existing communication-failure message and returns; callers still do not receive a success/failure result. No charging-state rollback or new motion guarantee is introduced. Validate failed disable commands and shutdown on the matched chassis before operation.
