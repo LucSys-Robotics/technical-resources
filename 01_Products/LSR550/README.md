@@ -106,10 +106,6 @@ Use drawings for the actual controller and hardware revision. A controller schem
 
 These links reuse shared guidance; application compatibility and factory installation remain configuration-specific.
 
-For **4WD Premium Oscillating Axle Suspension / PRO / Jetson Orin Nano Super 8GB**, see the shared FAQ for [included equipment](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-4wd-pro-equipment), [camera upgrade](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-depth-camera), [automatic charging](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-automatic-charging), [stop controls](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-estop-speed), [communication loss](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-communication-loss), [battery feedback](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-voltage-current), [SOC display](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-soc-display), [diagnostics](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-diagnostics), [UN38.3 scope](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-battery-un38) and [arm integration / payload](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-arm-payload). This configuration is distinct from 4WD independent suspension, Ackermann and 2WD.
-
-Also see the [PRO / Ultra standalone-IMU rules](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-pro-ultra-imu), [standard LSR550 environmental limits](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-weather-protection) and [dry-terrain assessment](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-dry-terrain).
-
 [Technical FAQ](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md) · [Hardware and chassis troubleshooting](../../03_Shared_Resources/Compatibility_and_Support/Hardware_Troubleshooting.md) · [Technical support](https://shop.lucsysrobotics.com/)
 
 For support, provide the model/configuration, controller and firmware revision, OS/ROS versions, symptom and redacted logs.
