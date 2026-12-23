@@ -42,4 +42,4 @@ The public base driver leaves the `/set_charge` service server commented out. Th
 
 ## LSEC130 module resources
 
-See the [LSEC130 documentation and integration guide](../../01_Products/LSEC130/README.md) for current board drawings, separate ROS 1/ROS 2 commands and S21C firmware. This resource link does not extend the chassis compatibility matrix.
+See the [LSEC130 documentation and integration guide](../../01_Products/LSEC130/README.md) for current board drawings, separate ROS 1/ROS 2 commands and S21C firmware. See the [configuration-specific product charging FAQ](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsr550-automatic-charging) for the stated LSR550 4WD PRO and 2WD Standard functionality. That product scope does not establish a new controller/firmware mapping or raise the validation level of this source snapshot. Follow the [station environmental limits](../../03_Shared_Resources/Compatibility_and_Support/FAQ.md#lsec130-dry-environment).
