@@ -18,6 +18,8 @@ Use the [existing model index](../../01_Products/README.md) for exact downloads 
 
 The existing LSR550/LSR550A battery confirmation is 24 V / 6000 mAh / LiFePO4 for its stated scope. It is not evidence for a compute-board supply output, charger thresholds or current capacity. Other models do not inherit it.
 
+The [configuration-specific charging FAQ](FAQ.md#lsr550-automatic-charging) records product functionality for LSR550 4WD Premium Oscillating Axle Suspension / PRO / Jetson Orin Nano Super 8GB with the optional LSEC130 kit, and LSR550 2WD Standard + Orin Nano Super with automatic charging. Functional equivalence does not establish identical firmware, CAN messages, pins or thresholds, and does not change the source-validation labels below. See the [PRO / Ultra IMU rules](FAQ.md#lsr550-pro-ultra-imu) separately from controller protocol fields.
+
 ## Compute and ROS evidence
 
 | Supplied resource family | Identified environment | What is established | LucSys model / carrier mapping |
